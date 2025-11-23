@@ -1,0 +1,4170 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <title>PC ELECTRICAL</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+ <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@48,400,0,0" />
+
+    <style>
+        /* Global Reset and Font */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #0d0d0d;
+            color: white;
+            overflow-x: hidden;
+            /* Center content for all screens */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        /* FIX: Prevents body scrolling when a modal is open */
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        /* New: Container to constrain content width on smaller screens */
+        .main-container {
+            width: 100%;
+            max-width: 450px; /* Default for mobile/small screens */
+            min-height: 100vh;
+            background: #0d0d0d; 
+            position: relative; 
+        }
+
+   /* 1. BODY RESET */
+body {
+    margin: 0 !important;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+
+/* 2. THE INVISIBLE CONTAINER (Keeps ElectroBot Safe) */
+/* This box stays 100% width and motionless. The Bot lives here. */
+header {
+    position: relative;
+    width: 100%;
+    padding: 20px 0;
+    
+    /* Layout */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* IMPORTANT: No background here. We put it in the layer below. */
+    background: transparent;
+    z-index: 50;
+}
+
+/* 3. THE ADJUSTABLE GLASS LAYER (The Visual Part) */
+/* This is a separate layer strictly for the design. 
+   You can move this Left or Right and the Bot WON'T MOVE. */
+header::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    
+    /* --- 🛠️ ADJUSTMENT ZONE 🛠️ --- */
+    
+    /* LEFT SIDE: */
+    /* Use 0px for full width. */
+    /* Use positive (20px) to shrink from left. */
+    /* Use negative (-20px) to stretch outside left. */
+    left: -90px; 
+    
+    /* RIGHT SIDE: */
+    /* Use 0px for full width. */
+    /* Use positive (20px) to shrink from right. */
+    /* Use negative (-20px) to stretch outside right. */
+    right: -90px;
+    
+    /* ----------------------------- */
+    
+    /* GLASS STYLES */
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    
+    /* Puts this layer behind the text */
+    z-index: -1; 
+}
+        header h1 {
+            font-size: 1.4rem;
+            color: #00ffe0;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            text-align: center;
+            padding: 60px 7%;
+        }
+
+        .hero h2 {
+            font-size: 1.9rem;
+            line-height: 2.2rem;
+            color: #00ffe0;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: #cccccc;
+            line-height: 1.5rem;
+        }
+
+        /* AUTH BUTTONS */
+        .auth-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+            margin-bottom: 35px;
+        }
+
+        .auth-buttons button {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border: 1px solid #00ffe0;
+            background: #00ffe0;
+            color: #0d0d0d;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+        
+        #logoutButton {
+            background: transparent;
+            color: #ccc;
+            border: 1px solid #ccc;
+            display: none;
+        }
+        #logoutButton:hover {
+            color: #0d0d0d;
+            background: #ccc;
+        }
+        
+        .auth-buttons button:hover:not(#logoutButton) {
+            background: #00c7a5;
+            border-color: #00c7a5;
+        }
+
+        /* SOCIAL BUTTONS */
+        .social {
+            display: flex;
+            flex-direction: column;
+            margin-top: 35px;
+            gap: 15px;
+            width: 100%;
+            max-width: 320px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .social a, .social button {
+            text-decoration: none;
+            padding: 13px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            transition: 0.25s;
+            cursor: pointer;
+        }
+
+        .social a:active, .social button:active {
+            background: #00ffe0;
+            color: #000;
+            transform: scale(0.97);
+        }
+        
+        /* QR Code Styling */
+        .qr-container {
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 320px;
+            margin-left: auto;
+            margin-right: auto;
+            visibility: hidden; 
+            opacity: 0;
+            transition: visibility 0s, opacity 0.5s linear;
+        }
+
+        .qr-container.show {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .qr-container img {
+            width: 100%;
+            max-width: 250px;
+            height: auto;
+            border-radius: 5px;
+        }
+
+        .qr-container p {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #00ffe0;
+            font-weight: 600;
+        }
+        
+        /* Call Button Style */
+        .call-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+
+        .call-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 26px;
+            background: linear-gradient(135deg, #1e90ff, #0f6bd8);
+            color: #fff;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            border: none;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+            transition: 0.3s ease;
+        }
+
+        .call-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .call-icon {
+            font-size: 22px;
+        }
+        /* End Call Button Style */
+
+        /* ABOUT SECTION */
+        .about {
+            padding: 40px 7%;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .about h3 {
+            font-size: 1.4rem;
+            color: #00ffe0;
+            margin-bottom: 10px;
+        }
+
+        .about p {
+            font-size: 0.95rem;
+            line-height: 1.45rem;
+            color: #ccc;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 10px;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- MODAL STYLES (Bottom Sheet - used for Service & Auth) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: flex-end; 
+            justify-content: center;
+            z-index: 100;
+            visibility: hidden; 
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.open {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: #1a1a1a;
+            padding: 25px;
+            padding-top: 15px; 
+            border-top-left-radius: 15px; 
+            border-top-right-radius: 15px;
+            width: 100%; 
+            max-width: 450px; 
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.5);
+            
+            transform: translateY(100%); 
+            transition: transform 0.3s ease-out;
+            position: relative;
+            max-height: 90vh; /* Max height for modal content */
+            overflow-y: auto;
+        }
+
+        .modal-overlay.open .modal-content {
+            transform: translateY(0); 
+        }
+
+        /* Pull Handle (Visual cue for drag) */
+        .pull-handle {
+            width: 40px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            margin: 0 auto 10px auto;
+        }
+
+        /* Modal Header Styling */
+        .modal-header {
+            position: sticky;
+            top: -15px; 
+            background: #1a1a1a;
+            padding-bottom: 10px;
+            z-index: 10;
+            text-align: left;
+        }
+        
+        .modal-header h3 {
+            font-size: 1.3rem;
+            color: #00ffe0;
+            margin-bottom: 5px;
+        }
+        .modal-header p {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+        /* Modal List and Button styles */
+        .service-list {
+            list-style: none;
+            padding: 0;
+            max-height: 55vh; 
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+
+        .service-list li {
+            padding: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+            text-align: left;
+        }
+        
+        .service-list li:first-child {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .service-list li:hover {
+            background: rgba(0, 255, 224, 0.1);
+        }
+
+        .modal-step {
+            display: none;
+            text-align: center;
+            padding-bottom: 10px; 
+        }
+
+        .modal-step.active {
+            display: block;
+        }
+
+        .form-control {
+            margin-bottom: 15px;
+        }
+
+        .form-control label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+            color: #00ffe0;
+            text-align: left;
+        }
+
+        .form-control input, 
+        .form-control textarea,
+        .form-control select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #00ffe0;
+            background: #0d0d0d;
+            color: white;
+            font-size: 1rem;
+            resize: none;
+        }
+        
+        .modal-button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 8px;
+            background: #00ffe0;
+            color: #0d0d0d;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .modal-button:hover {
+            background: #00c7a5;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 1.7rem; 
+            color: #ccc;
+            cursor: pointer;
+            z-index: 20; 
+        }
+
+        .confirmation-message {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0, 255, 224, 0.1);
+            border: 1px solid #00ffe0;
+            border-radius: 5px;
+            text-align: left;
+        }
+        .confirmation-message a {
+            color: #00ffe0;
+            font-weight: 700;
+        }
+        
+        /* Forgot Password Link */
+        #forgotPasswordLink {
+            display: block;
+            margin-top: 10px;
+            text-align: right;
+            font-size: 0.9rem;
+            color: #ccc;
+            cursor: pointer;
+        }
+        #forgotPasswordLink:hover {
+            color: #00ffe0;
+        }
+        
+        /* SERVICE HISTORY & ADMIN PANEL STYLES */
+        .history-card {
+            background: #2a2a2a;
+            padding: 14px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            margin: 12px 0;
+            color: white;
+            text-align: left;
+        }
+        .history-card b{ font-size:17px; color: #00ffe0; }
+        .history-card small{ color: #ccc; }
+        .history-card p{ font-size: 0.9rem; margin-top: 8px; color: #ccc; }
+        
+        /* Payment Button in History Card */
+        .history-actions {
+            margin-top: 15px;
+            text-align: right;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 10px; /* Space between buttons */
+        }
+        .pay-button, .edit-button, .delete-button {
+            padding: 8px 15px;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none; 
+            display: inline-block;
+        }
+        .pay-button {
+            background: #34c759; /* Green for payment */
+        }
+        .pay-button:hover {
+            background: #28a745;
+        }
+        .edit-button {
+            background: #ff9500; /* Orange for edit */
+            font-size: 0.85rem;
+            padding: 6px 10px;
+        }
+        .edit-button:hover {
+            background: #cc7a00;
+        }
+        .delete-button {
+            background: #ff3b30; /* Red for delete */
+            font-size: 0.85rem;
+            padding: 6px 10px;
+        }
+        .delete-button:hover {
+            background: #cc3027;
+        }
+        
+        /* Admin Panel Inputs */
+        .history-admin-input, .history-admin-select {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #00ffe0;
+            background: #0d0d0d;
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+        }
+        .admin-section {
+            padding: 15px;
+            border: 1px dashed #00ffe0;
+            border-radius: 8px;
+            margin-top: 20px;
+            background: rgba(0, 255, 224, 0.05);
+            display: none; /* Crucial: Start hidden */
+        }
+        .admin-hint { text-align: center; color: #ccc; font-size: 0.85rem; margin-top: 10px; }
+        
+        .row { display:flex; gap:8px; }
+        .row .half { flex:1; }
+
+
+        /* Status Timeline Styling */
+        .status-timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 10px 0;
+            padding: 0 5px;
+            position: relative;
+        }
+
+        .status-timeline::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-50%);
+            z-index: 1;
+        }
+
+        .status-point {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #444; /* Default gray */
+            position: relative;
+            z-index: 2;
+            transition: background 0.3s ease;
+        }
+
+        .status-point.active {
+            box-shadow: 0 0 0 4px rgba(0, 255, 224, 0.2);
+            background: #00ffe0; /* Bright Teal for Active */
+        }
+        .status-point.completed {
+            background: #34c759; /* Green for Completed */
+        }
+        .status-point.cancelled {
+            background: #ff3b30; /* Red for Cancelled */
+        }
+        
+        .timeline-label {
+            margin-top: 5px;
+            font-size: 0.75rem;
+            color: #ccc;
+            text-align: center;
+            position: absolute;
+            transform: translateX(-50%);
+            left: 50%;
+            top: 20px;
+            min-width: 60px; /* Ensure labels don't overlap too much */
+        }
+        /* End Status Timeline Styling */
+        
+        /* NEW: Styles for the in-place edit form */
+        .edit-form-container {
+            padding: 10px;
+            border-radius: 8px;
+            background: #3a3a3a;
+            margin-top: 10px;
+            display: none; /* Start hidden */
+        }
+        .edit-form-container .form-control {
+            margin-bottom: 8px;
+        }
+        .edit-form-container .form-control label {
+            color: #ccc;
+            font-size: 0.85rem;
+        }
+        /* Make admin inputs look better inside the form */
+        .edit-form-container .history-admin-input, 
+        .edit-form-container .history-admin-select {
+            padding: 8px;
+            font-size: 0.9rem;
+            border-color: #555;
+            background: #2a2a2a;
+        }
+        
+        /* NEW: Utility class to hide the display text when editing */
+        .hidden-when-editing {
+            display: block;
+        }
+        .editing .hidden-when-editing {
+            display: none;
+        }
+        /* NEW: Utility class to show the editing form */
+        .editing .edit-form-container {
+            display: block; /* Show the form ONLY when in editing mode */
+        }
+
+
+        /* ======================================================= */
+        /* PC/LAPTOP SPECIFIC STYLES (Responsive Design)           */
+        /* ======================================================= */
+        @media (min-width: 768px) {
+            
+            /* 1. Main Content Expansion */
+            .main-container {
+                max-width: 100%; /* Remove max-width constraint for full-screen view */
+                padding: 0 5%;    /* Add some horizontal padding */
+            }
+            
+            /* 2. Wider Layout Elements */
+            .hero {
+                padding: 60px 10%; /* Increase padding for more space */
+            }
+            .social {
+                max-width: 700px; /* Allow buttons to spread out more horizontally */
+                display: grid;
+                grid-template-columns: repeat(3, 1fr); /* 3 buttons per row */
+                gap: 15px;
+            }
+            .auth-buttons {
+                margin-top: 40px; 
+            }
+            /* Make the call button a standard block/flex to fit the new layout */
+            .call-container {
+                margin-top: 30px;
+            }
+            
+            /* 3. Center the Footer Content on wide screens */
+            footer {
+                width: 100%;
+            }
+        }
+
+        *
+    {
+        -webkit-tap-highlight-color:
+        transparent;
+    }
+
+    button, a {
+        outline: none !important;
+    }
+
+
+ /* ============================================ */
+/* ELECTROBOT AI CHATBOT STYLES - DARK MODE + MODERN UI - FULL MOBILE PROOF */
+/* ============================================ */
+
+/* --- Root Colors & Variables --- */
+:root {
+    --primary-blue: #4a90e2;
+    --accent-gold: #f5a623;
+    --background-dark: #101020;
+    --chat-bg-dark: #1c1c36;
+    --input-bg-dark: #2a2c44;
+    --text-light: #e0e0e0;
+    --text-dark: #f5f5f5;
+    --border-dark: #3a3f5f;
+    --error-bg-dark: #4a2d32;
+    --error-text-dark: #f8d7da;
+    --shadow-dark: rgba(0,0,0,0.7);
+    --blur-level: 10px;
+}
+
+/* --- Base Styles --- */
+* { box-sizing: border-box; margin:0; padding:0; }
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--background-dark);
+    color: var(--text-light);
+    overflow-x: hidden;
+}
+
+/* --- Lock background when modal open --- */
+body.modal-open {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Chat Open Button --- */
+.open-chat-button {
+    display: block;
+    margin: 80px auto 20px auto;
+    padding: 15px 30px;
+    background-color: var(--primary-blue);
+    color: var(--text-dark);
+    border: 1px solid var(--primary-blue);
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 15px var(--shadow-dark);
+    letter-spacing: 0.5px;
+}
+.open-chat-button:hover {
+    background-color: #3a7bd5;
+    border-color: #3a7bd5;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px var(--shadow-dark);
+}
+.open-chat-button span { font-size: 1.6rem; color: var(--accent-gold); }
+
+/* --- Modal Overlay --- */
+.ai-chat-modal-overlay {
+    position: fixed;
+    top:0; left:0; width:100%; height:100%;
+    background-color: rgba(0,0,0,0.85);
+    backdrop-filter: blur(var(--blur-level));
+    -webkit-backdrop-filter: blur(var(--blur-level));
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.4s ease;
+}
+.ai-chat-modal-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+    backdrop-filter: blur(calc(var(--blur-level) + 2px));
+    -webkit-backdrop-filter: blur(calc(var(--blur-level) + 2px));
+}
+
+/* --- Chat Window --- */
+.ai-chat-window {
+    width: 95%;
+    max-width: 500px;
+    height: 85vh;
+    max-height: 700px;
+    background: var(--background-dark);
+    border: 1px solid var(--border-dark);
+    border-radius: 18px;
+    box-shadow: 0 15px 40px var(--shadow-dark);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transform: scale(0.85);
+    transition: transform 0.4s cubic-bezier(0.18,0.89,0.32,1.28);
+    word-wrap: break-word; /* Prevent overflow */
+}
+.ai-chat-modal-overlay.is-open .ai-chat-window { transform: scale(1); }
+
+/* --- Chat Header --- */
+.chat-window-header {
+    background-color: var(--primary-blue);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-dark);
+    border-bottom: 1px solid #3a7bd5;
+    user-select: none;
+    font-size: 1.15rem;
+    flex-shrink:0;
+}
+.chat-window-header h2 { font-size: 1.3rem; font-weight: 700; overflow-wrap: break-word; }
+.chat-window-header .header-icon { font-size: 1.9rem; color: var(--accent-gold); }
+.close-window-btn {
+    background: none; border: none; color: var(--text-dark);
+    font-size: 1.7rem; cursor: pointer; padding: 8px;
+    border-radius: 50%; transition: all 0.2s ease;
+}
+.close-window-btn:hover { transform: rotate(90deg) scale(1.15); background-color: rgba(255,255,255,0.15); }
+
+/* --- Messages Area --- */
+.chatbox-messages {
+    flex-grow: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background-color: var(--chat-bg-dark);
+    list-style: none;
+    scroll-behavior: smooth;
+    color: var(--text-light);
+    word-wrap: break-word;  /* force long words to wrap */
+    overflow-wrap: break-word;
+}
+.chatbox-messages::-webkit-scrollbar { width: 6px; }
+.chatbox-messages::-webkit-scrollbar-thumb { background-color: var(--border-dark); border-radius: 3px; }
+.chatbox-messages .chat { display: flex; margin-bottom: 18px; align-items: flex-start; }
+.chatbox-messages .incoming { justify-content: flex-start; }
+.chatbox-messages .outgoing { justify-content: flex-end; }
+.chatbox-messages .chat p {
+    padding: 14px 20px;
+    border-radius: 20px;
+    max-width: 80%;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin:0;
+    word-wrap: break-word; 
+    overflow-wrap: break-word;
+    white-space: pre-wrap; /* respect line breaks */
+}
+.chatbox-messages .incoming p { background-color: var(--input-bg-dark); color: var(--text-light); border-bottom-left-radius: 8px; }
+.chatbox-messages .incoming .bot-avatar { font-size: 2rem; margin-right:12px; color: var(--accent-gold); flex-shrink:0; }
+.chatbox-messages .outgoing p { background-color: var(--primary-blue); color: var(--text-dark); border-bottom-right-radius: 8px; }
+.chatbox-messages .chat p.error { background-color: var(--error-bg-dark); color: var(--error-text-dark); border:1px solid var(--error-bg-dark); }
+
+/* --- Input Area --- */
+.chat-input-area {
+    display: flex;
+    padding: 15px 20px;
+    border-top: 1px solid var(--border-dark);
+    background-color: var(--background-dark);
+    align-items: flex-end;
+    flex-shrink:0;
+}
+.chat-input-area textarea {
+    flex-grow:1;
+    border:1px solid var(--border-dark);
+    border-radius:25px;
+    padding:12px 18px;
+    resize:none;
+    margin-right:12px;
+    font-size:1.05rem;
+    height:50px; max-height:150px;
+    background-color: var(--input-bg-dark);
+    color: var(--text-light);
+    transition: all 0.2s ease;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+.chat-input-area textarea::placeholder { color:#888; }
+.chat-input-area textarea:focus { border-color: var(--primary-blue); box-shadow:0 0 0 4px rgba(74,144,226,0.3); outline:none; }
+.send-message-btn {
+    background-color: var(--primary-blue);
+    color: var(--text-dark);
+    border:none; border-radius:50%;
+    width:50px; height:50px; font-size:1.4rem;
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; flex-shrink:0; transition: all 0.2s ease;
+}
+.send-message-btn:hover { background-color:#3a7bd5; transform:scale(1.12); }
+
+/* --- Mobile / Android Optimization --- */
+@media (max-width: 768px) {
+    .ai-chat-window { width:100%; height:100%; max-width:none; max-height:none; border-radius:0; box-shadow:none; }
+    .chatbox-messages { padding:15px; }
+    .chatbox-messages .chat p { font-size:0.95rem; padding:12px 16px; max-width: 90%; }
+    .chatbox-messages .incoming .bot-avatar { font-size:1.6rem; margin-right:8px; }
+    .chat-input-area { padding:10px 15px; }
+    .chat-input-area textarea { height:40px; font-size:0.95rem; padding:10px 15px; margin-right:8px; }
+    .send-message-btn { width:40px; height:40px; font-size:1.2rem; }
+    .chat-window-header { padding:12px 15px; font-size:1rem; }
+    .chat-window-header h2 { font-size:1.15rem; word-wrap: break-word; overflow-wrap: break-word; }
+    .close-window-btn { font-size:1.4rem; padding:6px; }
+}
+
+
+
+    </style>
+</head>
+
+<body>
+    
+    <div class="main-container">
+
+        <header>
+             <h1><span class="header-text">PC ELECTRICAL</span></h1>
+        </header>
+
+        <section class="hero" id="home">
+            <h2 id="welcomeMessage">Welcome to <br> PC ELECTRICAL</h2>
+            <p> <strong>PC ELECTRICAL</strong> <br> exploring the digital world with passion.</br></p>
+            
+            <div class="auth-buttons" id="authButtons">
+                <button id="signupButton">Sign Up</button>
+                <button id="loginButton">Login</button>
+                <button id="logoutButton">Logout</button>
+            </div>
+            <div class="social" id="connect">
+                <button id="serviceButton">Book a Service</button>
+                <button id="historyButton">My Service </button>
+                <a href="https://www.facebook.com/share/1B8tCXrThy/" target="_blank">Facebook</a>
+                <a href="https://instagram.com/the.proneet" target="_blank">Instagram</a>
+                <a href="https://x.com/ProneetChatter1" target="_blank">X (Twitter)</a>
+                <a id="whatsappLink">Chat on WhatsApp</a>
+                <a id="upiPayLink">Pay Instantly via UPI App</a> 
+                <a href="tel:+919693067558" class="call-btn">
+                <span class="call-icon">📞</span> Call Us</a>
+            </div>
+            
+
+<button id="open-electrical-chat" class="open-chat-button">
+    <span class="material-symbols-outlined">smart_toy</span>
+    Chat with AI Assistant
+</button>
+  
+<div class="ai-chat-modal-overlay" id="chat-overlay">
+    <div class="ai-chat-window">
+        
+        <header class="chat-window-header">
+            <div class="header-details">
+                <center>    <span class="material-symbols-outlined header-icon">electric_bolt</span>
+                <h2>AI Electrical Basic Model</h2> 
+               <P>Chat it with english it answer only in english basic ai agent <p> 
+            </div></center>
+            <button id="close-chat-x" class="close-window-btn">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </header>
+
+        <ul class="chatbox-messages">
+            <li class="chat incoming">
+                <span class="material-symbols-outlined bot-avatar">settings_spark</span>
+                <p>Hello! I'm your AI Electrical Expert. How can I assist with your PC, wiring, or electronics questions today?</p>
+            </li>
+            </ul>
+
+        <div class="chat-input-area">
+            <textarea placeholder="Type your electrical query..." spellcheck="false" required></textarea>
+            <button id="send-btn-modal" class="send-message-btn">
+                <span class="material-symbols-outlined">send</span>
+            </button>
+        </div>
+
+    </div>
+</div>
+
+
+                        
+            <div class="qr-container" id="qrCodeContainer">
+                <img id="qrImage" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOIAAADiCAAAAADoA027AAADIElEQVQYnO3dy27bMAyGYd3k1zL+L3XWj3X27SShE9aUe0H8D3/4w4iL7y+6HkQhCH43P62Pj0xS0lJISkJKIiUpJaWklFRSlJL6S+hDStqE7iUlpaSUlJIiUlKqC+J/F0rSiEhJSUnpKKWklJRSUklJqUqlpJRUVklJSUmpL5TqE1pJSUn513+yUkpKSikpJUXl8+Q+KSVFRSVFVklJqaqSklJS9j/k5GedgEhJSUkpKaUkpT6RktIkkZKSlJJSVklJSUopKaXk2fFKSklJ/0N/J0UkhST514y0gEhJSUkpKaWklJTSUvrfEEmJJKWklFJSvj1ySkoppaaUlJSUUkr58JtUUlJKlUhJSSkpKaWklJTSSrQpJaVUVklJSUkpJaWklJTSSgUpKaWklJTSUlJKKWkpKSUkJT0kpaSklFRS5i4lpZSQkuL0JzUlJSUlJT8lpeTzJCUlpaWklJKi8n3qKUlJSUkp5ZeUlFJSSklJKSmpVJKkklJSSklJSUlJSSlJKSklJaVUVklJSUmZ/jXfT51qUlJKSSlJKSkpKUlJKalUlJLSkqLUVklJSUkpKaWkkiKllPzS+t/3pKSklFJKKaWklJL+S0pKKSWl/1ySkhSVklJKlUhJSUkpaakbJSSV/05ySklJSUlppaSkpJaWklJTSWklJ/wFJSUn7J/5w/gD/A3i/6A9u00JtAAAAAElFTkSuQmCC" alt="UPI QR Code" />
+                <p>Scan to pay with any UPI app</p>
+                <p>UPI ID: **proneetchatterjee2020@oksbi**</p>
+            </div>
+
+        </section>
+
+        <section class="about" id="about">
+            <h3>About Me</h3>
+            <p>I’m a creator and tech enthusiast walking through the modern digital world. 
+                This website is fully optimized for mobile users with a clean e-commerce feel.</p>
+        </section>
+
+        <footer>
+            © 2025 PC ELECTRICALS | Mobile UI Design
+        </footer>
+
+    </div>
+    <div class="modal-overlay" id="serviceModal">
+        <div class="modal-content">
+            <div class="pull-handle"></div>
+            <span class="close-modal" id="closeServiceModal">&times;</span>
+
+            <div class="modal-step active" id="step1">
+                <div class="modal-header">
+                    <h3>Select a Service</h3>
+                </div>
+                <ul class="service-list" id="serviceList">
+                    <li data-service="Fan Repair">1) Fan Repair</li>
+                    <li data-service="Washing Machine Repair">2) Washing Machine Repair</li>
+                    <li data-service="Geyser Repair">3) Geyser Repair</li>
+                    <li data-service="Home Theater Repair">4) Home Theater Repair</li>
+                    <li data-service="Music Box Repair">5) Music Box Repair</li>
+                    <li data-service="Mixer Grinder Repair">6) Mixer Grinder Repair</li>
+                    <li data-service="Water Purifier Repair">7) Water Purifier Repair</li>
+                    <li data-service="Home Wiring Repair">8) Home Wiring Repair</li>
+                    <li data-service="Water Heater Repair">9) Water Heater Repair</li>
+                    <li data-service="Induction Cooktop Repair">10) Induction Cooktop Repair</li>
+                    <li data-service="Iron Repair">12) Iron Repair</li>
+                    <li data-service="Inverter Repair">12) Inverter Repair</li>
+                    <li data-service="Oven Repair">13) Oven Repair</li>
+                    <li data-service="Air Purifier Repair">14) Air Purifier Repair</li>
+                    <li data-service="Head Lamp Repair">15) Head Lamp Repair</li>
+                    <li data-service="Tubelight (12W) Repair">16) Tubelight (12W) Repair</li>
+                    <li data-service="Fridge (Thermostat Settings)">17) Fridge (Thermostat Settings)</li>
+                    <li data-service="Water Pump (Checking)">18) Water Pump (Checking)</li>
+                    <li data-service="CCTV Setup (WiFi Only)">19) CCTV Setup (WiFi Only)</li>
+
+                </ul>
+            </div>
+
+            <div class="modal-step" id="step2">
+                <div class="modal-header">
+                    <h3>Booking Details</h3>
+                    <p>Service: <strong id="selectedServiceText"></strong></p>
+                </div>
+                <div class="form-control">
+                    <label for="bookingName">Name</label>
+                    <input type="text" id="bookingName" required>
+                </div>
+                <div class="form-control">
+                    <label for="bookingPhone">Phone No.</label>
+                    <input type="tel" id="bookingPhone" required>
+                </div>
+
+                <div class="form-control">
+                    <label for="bookingDate">Preferred Date</label>
+                    <input type="date" id="bookingDate" required>
+                </div>
+                <div class="form-control">
+                    <label for="bookingTimeSlot">Preferred Time Slot</label>
+                    <select id="bookingTimeSlot" required>
+                        <option value="" disabled selected>Select a slot</option>
+                        <option value="9 AM - 12 PM">9 AM - 12 PM (Morning)</option>
+                        <option value="12 PM - 3 PM">12 PM - 3 PM (Lunch)</option>
+                        <option value="3 PM - 6 PM">3 PM - 6 PM (Afternoon)</option>
+                        <option value="6 PM - 9 PM">6 PM - 9 PM (Evening)</option>
+                    </select>
+                </div>
+                <div class="form-control">
+                    <label for="bookingAddress">Address</label>
+                    <textarea id="bookingAddress" rows="3" required></textarea>
+                </div>
+                <button class="modal-button" id="continueToStep3">Continue</button>
+            </div>
+
+            <div class="modal-step" id="step3">
+                <div class="modal-header">
+                    <h3>Confirm & Book</h3>
+                </div>
+                <p>You are booking: <strong id="finalService"></strong></p>
+                <p style="margin-top: 5px;">Date: <strong id="finalDate"></strong> | Slot: <strong id="finalTimeSlot"></strong></p>
+                <p style="margin-top: 10px;">Payment Mode: **Cash on Delivery (COD)**</p>
+                <button class="modal-button" id="bookServiceButton">Book Service (COD)</button>
+                <div class="confirmation-message" id="confirmationMessage" style="display: none;">
+                    ✅ **Booking Confirmed!** Please click the link below to send the final confirmation to us on WhatsApp.
+                    <br><a href="#" id="sendConfirmationLink" target="_blank" style="display: inline-block; margin-top: 10px;">Send Booking Details on WhatsApp</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-content">
+            <div class="pull-handle"></div>
+            <span class="close-modal" id="closeAuthModal">&times;</span>
+            
+            <div class="modal-step active" id="loginStep">
+                <div class="modal-header"><h3>Customer Login</h3></div>
+                <div class="form-control">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-control">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button class="modal-button" id="loginSubmit">Login</button>
+                <a id="forgotPasswordLink">Forgot Password?</a>
+                <p style="margin-top: 20px; font-size: 0.9rem;">New User? <a id="goToSignupLink" style="color: #00ffe0; cursor: pointer;">Sign Up here</a></p>
+            </div>
+            
+            <div class="modal-step" id="signupStep">
+                <div class="modal-header"><h3>Sign Up for PC ELECTRICAL</h3></div>
+                <div class="form-control">
+                    <label for="signupName">Name</label>
+                    <input type="text" id="signupName" required>
+                </div>
+                <div class="form-control">
+                    <label for="signupEmail">Email</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-control">
+                    <label for="signupPhone">Phone No.</label>
+                    <input type="tel" id="signupPhone" required>
+                </div>
+                <div class="form-control">
+                    <label for="signupAddress">Address</label>
+                    <textarea id="signupAddress" rows="2" required></textarea>
+                </div>
+                <div class="form-control">
+                    <label for="signupPassword">Password</label>
+                    <input type="password" id="signupPassword" required>
+                </div>
+                <div class="form-control">
+                    <label for="signupConfirmPassword">Confirm Password</label>
+                    <input type="password" id="signupConfirmPassword" required>
+                </div>
+                <button class="modal-button" id="signupSubmit">Sign Up</button>
+                <p style="margin-top: 20px; font-size: 0.9rem;">Already have an account? <a id="goToLoginLink" style="color: #00ffe0; cursor: pointer;">Login here</a></p>
+            </div>
+
+            <div class="modal-step" id="forgotPasswordStep">
+                <div class="modal-header"><h3>Forgot Password</h3></div>
+                <p style="text-align: left; margin-bottom: 15px;">Enter your email. A simulated OTP will be shown for demo purposes.</p>
+                <div class="form-control">
+                    <label for="forgotEmail">Email</label>
+                    <input type="email" id="forgotEmail" required>
+                </div>
+                <button class="modal-button" id="generateOtp">Generate OTP</button>
+                
+                <div id="otpInputGroup" style="display: none; margin-top: 20px;">
+                    <p style="text-align: left; margin-bottom: 15px; color: #ff0077;">*Simulated OTP: <strong id="simulatedOtpDisplay"></strong></p>
+                    <div class="form-control">
+                        <label for="otpCode">Enter OTP</label>
+                        <input type="text" id="otpCode" required>
+                    </div>
+                    <div class="form-control">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" required>
+                    </div>
+                    <button class="modal-button" id="resetPassword">Reset Password</button>
+                </div>
+                <p style="margin-top: 20px; font-size: 0.9rem;"><a id="backToLoginLink" style="color: #00ffe0; cursor: pointer;">Back to Login</a></p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="historyModal">
+        <div class="modal-content">
+            <div class="pull-handle"></div>
+            <span class="close-modal" id="closeHistoryModal">&times;</span>
+            
+            <div class="modal-header">
+                <h3 id="historyTitle" style="cursor: pointer;">🛠️ Service History</h3>
+            </div>
+            
+            <div id="customerHistoryView">
+                <h4 style="margin:0 0 10px 0; color: #ccc;">Your Past Services:</h4>
+                <div id="displayHistory">
+                    <div class="history-card"><i>Please log in to see your service history.</i></div>
+                </div>
+            </div>
+
+            <div class="admin-section" id="adminSection">
+                <h4 id="adminTitle" style="color: #00ffe0; margin-bottom: 10px;">Admin Panel</h4>
+                
+                <div id="adminLocked">
+                    <label for="adminPasswordInput"><b>Owner Password</b></label>
+                    <input class="history-admin-input" type="password" id="adminPasswordInput" placeholder="Enter Admin Password">
+                    <button class="modal-button" onclick="verifyOwner()">Verify & Unlock Admin</button>
+                </div>
+
+                <div id="adminPanel" style="margin-top:12px; display:none;">
+                    <h5 style="margin:0 0 8px 0; color: #ccc;">Add New Service Record</h5>
+
+                    <input class="history-admin-input" id="repairName" placeholder="Repair Name">
+                    <input class="history-admin-input" id="date" placeholder="Date (YYYY-MM-DD)">
+                    <input class="history-admin-input" id="timeSlot" placeholder="Time Slot (e.g. 9 AM - 12 PM)">
+                    <input class="history-admin-input" id="amount" placeholder="Amount (₹)">
+                    
+                    <select class="history-admin-select" id="status">
+                        <option value="Booked">Booked (New)</option>
+                        <option value="Confirmed">Confirmed</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                        <option value="Cancelled">Cancelled</option>
+                        <option value="Pending">Pending</option>
+                    </select>
+
+                    <textarea class="history-admin-input" id="description" placeholder="Description"></textarea>
+                    <input class="history-admin-input" id="customerName" placeholder="Customer Name">
+                    <input class="history-admin-input" id="phone" placeholder="Customer Phone Number">
+
+                    <div style="margin-top:8px" class="row">
+                        <button class="modal-button" onclick="addRecord()">Add Record</button>
+                    </div>
+
+                    <div style="margin-top:10px" class="row">
+                        <button class="modal-button half" style="background: #333; color: white; border: 1px solid #555;" onclick="logoutOwner()">Logout Admin</button>
+                        <button class="modal-button half" style="background: #ff3b30; color: white; border: 1px solid #cc3027;" onclick="deleteAllRecords()">DELETE ALL RECORDS</button>
+                    </div>
+                </div>
+                <div class="admin-hint">Tap the history title 5 times quickly to unlock admin.</div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <script>
+        /* ---------------------- CONFIG ---------------------- */
+        const OPERATOR_PHONE = "919693067558";
+        const ADMIN_PASSWORD = "99812456pro01"; // Fixed Admin Password
+        const ADMIN_LOCAL_KEY = "ownerVerified_v1"; // Persistence key for admin session
+        const USERS_STORAGE_KEY = "pc_electrical_users";
+        const CURRENT_USER_KEY = "pc_electrical_current_user";
+        const HISTORY_STORAGE_KEY = "pc_electrical_history"; // CRITICAL KEY
+        const UPI_ID = "proneetchatterjee2020@oksbi"; // Your UPI ID
+        
+        let selectedService = "";
+        
+        // Standard Status Definitions for Timeline 
+        const STATUS_ORDER = ['Booked', 'Confirmed', 'In Progress', 'Completed'];
+        const STATUS_COLOR = {
+            'Booked': '#00ffe0',
+            'Confirmed': '#ffc700',
+            'In Progress': '#1e90ff',
+            'Completed': '#34c759',
+            'Cancelled': '#ff3b30',
+            'Pending': '#ffc700' // Added 'Pending' for robustness 
+        };
+
+        /* --- AUTHENTICATION & USER MANAGEMENT --- */
+        const authModal = document.getElementById('authModal');
+        const loginButton = document.getElementById('loginButton');
+        const signupButton = document.getElementById('signupButton');
+        const logoutButton = document.getElementById('logoutButton');
+        const closeAuthModal = document.getElementById('closeAuthModal');
+        const welcomeMessage = document.getElementById('welcomeMessage');
+
+        const authSteps = {
+            login: document.getElementById('loginStep'),
+            signup: document.getElementById('signupStep'),
+            forgot: document.getElementById('forgotPasswordStep')
+        };
+        let simulatedOtp = '';
+
+        function getRegisteredUsers() {
+            return JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || '[]');
+        }
+
+        function getCurrentUser() {
+            return JSON.parse(localStorage.getItem(CURRENT_USER_KEY) || 'null');
+        }
+
+        function saveCurrentUser(user) {
+            localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(user));
+            updateUI(user);
+        }
+
+        function clearCurrentUser() {
+            localStorage.removeItem(CURRENT_USER_KEY);
+            updateUI(null);
+        }
+
+        function showAuthStep(stepName) {
+            Object.values(authSteps).forEach(step => step.classList.remove('active'));
+            authSteps[stepName].classList.add('active');
+            
+            // Reset fields
+            document.getElementById('loginEmail').value = '';
+            document.getElementById('loginPassword').value = '';
+            
+            // Reset Forgot Password step UI
+            document.getElementById('forgotEmail').value = '';
+            document.getElementById('otpInputGroup').style.display = 'none';
+        }
+
+        function updateUI(user) {
+            if (user) {
+                welcomeMessage.innerHTML = `Welcome to <br> PC ELECTRICAL, **${user.name}**`;
+                signupButton.style.display = 'none';
+                loginButton.style.display = 'none';
+                logoutButton.style.display = 'inline-block';
+                // Pre-fill booking details from logged-in user
+                document.getElementById('bookingName').value = user.name;
+                document.getElementById('bookingPhone').value = user.phone;
+                document.getElementById('bookingAddress').value = user.address;
+            } else {
+                welcomeMessage.innerHTML = `Welcome to <br> PC ELECTRICAL`;
+                signupButton.style.display = 'inline-block';
+                loginButton.style.display = 'inline-block';
+                logoutButton.style.display = 'none';
+                // Clear pre-filled booking details
+                document.getElementById('bookingName').value = '';
+                document.getElementById('bookingPhone').value = '';
+                document.getElementById('bookingAddress').value = '';
+            }
+        }
+        
+        // --- Auth Modal Handlers ---
+        loginButton.addEventListener('click', () => {
+            authModal.classList.add('open');
+            document.body.classList.add('modal-open'); // FIX: Lock body scroll
+            showAuthStep('login');
+        });
+        
+        signupButton.addEventListener('click', () => {
+            authModal.classList.add('open');
+            document.body.classList.add('modal-open'); // FIX: Lock body scroll
+            showAuthStep('signup');
+        });
+        
+        logoutButton.addEventListener('click', () => {
+            if (confirm('Are you sure you want to log out?')) {
+                clearCurrentUser();
+                alert('Logged out successfully.');
+            }
+        });
+        
+        closeAuthModal.addEventListener('click', () => {
+            authModal.classList.remove('open');
+            document.body.classList.remove('modal-open'); // FIX: Unlock body scroll
+        });
+        
+        document.getElementById('goToSignupLink').addEventListener('click', () => showAuthStep('signup'));
+        document.getElementById('goToLoginLink').addEventListener('click', () => showAuthStep('login'));
+        document.getElementById('forgotPasswordLink').addEventListener('click', () => showAuthStep('forgot'));
+        document.getElementById('backToLoginLink').addEventListener('click', () => showAuthStep('login'));
+
+        // --- Login Logic ---
+        document.getElementById('loginSubmit').addEventListener('click', () => {
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            const users = getRegisteredUsers();
+            
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                saveCurrentUser(user);
+                authModal.classList.remove('open');
+                document.body.classList.remove('modal-open'); // FIX: Unlock body scroll
+                alert(`Login successful! Welcome, ${user.name}.`);
+            } else {
+                alert('Invalid Email or Password.');
+            }
+        });
+
+        // --- Sign Up Logic ---
+        document.getElementById('signupSubmit').addEventListener('click', () => {
+            const name = document.getElementById('signupName').value.trim();
+            const email = document.getElementById('signupEmail').value.trim();
+            const phone = document.getElementById('signupPhone').value.trim();
+            const address = document.getElementById('signupAddress').value.trim();
+            const password = document.getElementById('signupPassword').value;
+            const confirmPassword = document.getElementById('signupConfirmPassword').value;
+            
+            if (!name || !email || !phone || !address || !password || !confirmPassword) {
+                alert('Please fill out all fields.');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match.');
+                return;
+            }
+
+            if (phone.length < 10 || !/^\d+$/.test(phone)) {
+                alert('Please enter a valid phone number (at least 10 digits).');
+                return;
+            }
+            
+            const users = getRegisteredUsers();
+            if (users.some(u => u.email === email)) {
+                alert('This email is already registered.');
+                return;
+            }
+            
+            const newUser = { name, email, phone, address, password };
+            users.push(newUser);
+            localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+            
+            alert('Sign up successful! Please log in now.');
+            showAuthStep('login'); // Redirect to login
+        });
+        
+        // --- Forgot Password Logic (Simulated) ---
+        document.getElementById('generateOtp').addEventListener('click', () => {
+            const email = document.getElementById('forgotEmail').value.trim();
+            const users = getRegisteredUsers();
+            const user = users.find(u => u.email === email);
+            
+            if (!user) {
+                alert('Email not found.');
+                document.getElementById('otpInputGroup').style.display = 'none';
+                return;
+            }
+            
+            // Simulate OTP generation (real scenario uses Twilio/Email service)
+            simulatedOtp = Math.floor(100000 + Math.random() * 900000).toString(); 
+            document.getElementById('simulatedOtpDisplay').textContent = simulatedOtp;
+            document.getElementById('otpInputGroup').style.display = 'block';
+            alert(`OTP simulated: ${simulatedOtp}. Please check the screen.`);
+        });
+        
+        document.getElementById('resetPassword').addEventListener('click', () => {
+            const email = document.getElementById('forgotEmail').value.trim();
+            const otpCode = document.getElementById('otpCode').value.trim();
+            const newPassword = document.getElementById('newPassword').value;
+
+            if (otpCode !== simulatedOtp || !simulatedOtp) {
+                alert('Invalid or expired OTP.');
+                return;
+            }
+            
+            let users = getRegisteredUsers();
+            const userIndex = users.findIndex(u => u.email === email);
+            
+            if (userIndex > -1) {
+                users[userIndex].password = newPassword; // Update password
+                localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
+                
+                alert('Password reset successful! You can now log in with your new password.');
+                simulatedOtp = ''; // Clear OTP
+                showAuthStep('login'); // Redirect to login
+            } else {
+                alert('Error: User not found during reset.');
+            }
+        });
+
+
+        /* ---------------------- SERVICE HISTORY & ADMIN ---------------------- */
+        const historyModal = document.getElementById('historyModal');
+        const historyButton = document.getElementById('historyButton');
+        const closeHistoryModal = document.getElementById('closeHistoryModal');
+        const historyTitle = document.getElementById('historyTitle');
+        const adminSection = document.getElementById('adminSection');
+
+        historyButton.addEventListener('click', () => {
+            const currentUser = getCurrentUser();
+            const isAdminVerified = localStorage.getItem(ADMIN_LOCAL_KEY) === "true";
+            
+            // Show the modal
+            historyModal.classList.add('open');
+            document.body.classList.add('modal-open'); // FIX: Lock body scroll
+
+            // Determine what to display
+            if (isAdminVerified) {
+                // If admin is verified, show admin panel and all records
+                document.getElementById('adminSection').style.display = 'block';
+                document.getElementById('adminLocked').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                renderHistoryView(null);
+            } else if (currentUser) {
+                // Customer is logged in, show only their records
+                document.getElementById('adminSection').style.display = 'none'; // Ensure admin section is hidden for customer
+                renderHistoryView(currentUser.phone);
+            } else {
+                // Neither logged in nor admin verified
+                document.getElementById('displayHistory').innerHTML = '<div class="history-card"><i>Please log in to see your service history.</i></div>';
+                document.getElementById('adminSection').style.display = 'none'; // Ensure admin section is hidden
+            }
+        });
+
+        closeHistoryModal.addEventListener('click', () => {
+            historyModal.classList.remove('open');
+            document.body.classList.remove('modal-open'); // FIX: Unlock body scroll
+            // Crucial: When closing, hide the admin section completely if not verified to prevent accidental access
+            if (localStorage.getItem(ADMIN_LOCAL_KEY) !== "true") {
+                 adminSection.style.display = 'none';
+            }
+        });
+
+
+        /* --- Admin Logic with Password --- */
+        let tapCount = 0;
+        let tapTimer = null;
+        historyTitle.addEventListener('click', () => {
+            tapCount++;
+            if (tapTimer) clearTimeout(tapTimer);
+            tapTimer = setTimeout(() => { tapCount = 0; }, 1400); // reset after 1.4s
+
+            if (tapCount >= 5) {
+                tapCount = 0;
+                // Only show the admin section (locked or unlocked)
+                adminSection.style.display = 'block';
+                
+                // If not verified, show the password input
+                if (localStorage.getItem(ADMIN_LOCAL_KEY) !== "true") {
+                    document.getElementById('adminLocked').style.display = 'block';
+                    document.getElementById('adminPanel').style.display = 'none';
+                    document.getElementById('adminPasswordInput').focus();
+                } else {
+                    document.getElementById('adminLocked').style.display = 'none';
+                    document.getElementById('adminPanel').style.display = 'block';
+                    // Re-render to ensure admin view (all records) is active
+                    renderHistoryView(null); 
+                }
+            }
+        });
+
+        function verifyOwner() {
+            const password = document.getElementById('adminPasswordInput').value.trim();
+            
+            if (!password) { 
+                alert('Enter password'); 
+                return; 
+            }
+            
+            if (password === ADMIN_PASSWORD) {
+                localStorage.setItem(ADMIN_LOCAL_KEY, "true");
+                document.getElementById('adminLocked').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'block';
+                alert('Admin unlocked ✔');
+                // Re-render history view to show admin buttons and all records
+                renderHistoryView(null);
+                document.getElementById('historyTitle').textContent = '🛠️ All Service Records (Admin)'; // Update title immediately
+            } else {
+                alert('Wrong admin password ❌');
+            }
+        }
+
+        function logoutOwner() {
+            localStorage.removeItem(ADMIN_LOCAL_KEY);
+            document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('adminLocked').style.display = 'block';
+            adminSection.style.display = 'none'; // Hide completely upon logout
+            alert('Admin Logged out');
+            
+            // Re-render history view to hide admin buttons and show only customer records if logged in
+            const currentUser = getCurrentUser();
+            if (currentUser) {
+                renderHistoryView(currentUser.phone);
+            } else {
+                // If no user is logged in, show the default "Please log in..." message
+                document.getElementById('displayHistory').innerHTML = '<div class="history-card"><i>Please log in to see your service history.</i></div>';
+                document.getElementById('historyTitle').textContent = '🛠️ Service History';
+            }
+        }
+        
+        function getHistoryData() {
+            // Log for debugging
+            const data = JSON.parse(localStorage.getItem(HISTORY_STORAGE_KEY) || '[]');
+            console.log("History Data Loaded:", data);
+            return data;
+        }
+
+        function saveHistoryData(data) {
+            // Log for debugging
+            console.log("History Data Saving:", data);
+            localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(data));
+        }
+        
+        // --- Admin Add New Record Function ---
+        function addRecord() {
+            if (localStorage.getItem(ADMIN_LOCAL_KEY) !== "true") {
+                alert('Admin not unlocked');
+                return;
+            }
+
+            const record = {
+                repairName: (document.getElementById('repairName').value || '').trim(),
+                date: (document.getElementById('date').value || '').trim(),
+                timeSlot: (document.getElementById('timeSlot').value || '').trim(),
+                amount: (document.getElementById('amount').value || '').trim(),
+                status: document.getElementById('status').value,
+                description: (document.getElementById('description').value || '').trim(),
+                customerName: (document.getElementById('customerName').value || '').trim(),
+                phone: (document.getElementById('phone').value || '').trim(),
+                visible: true,
+                id: Date.now().toString(),
+                createdAt: new Date().toISOString()
+            };
+
+            if (!record.repairName || !record.date || !record.phone) {
+                alert('Repair name, date, and customer phone are required');
+                return;
+            }
+
+            const historyData = getHistoryData();
+            historyData.unshift(record); // newest first
+            saveHistoryData(historyData);
+            
+            // Re-render history view to show the new record
+            renderHistoryView(null);
+
+            // clear fields (except optional customer details)
+            document.getElementById('repairName').value = '';
+            document.getElementById('date').value = '';
+            document.getElementById('timeSlot').value = '';
+            document.getElementById('amount').value = '';
+            document.getElementById('description').value = '';
+            document.getElementById('status').value = 'Booked'; // Reset status
+
+            alert('Record Added ✔');
+        }
+        
+        // Function to generate UPI Link
+        function generateUpiLink(amount, transactionId) {
+            const payeeName = encodeURIComponent("PC Electricals");
+            // Use item.id as a transaction ID hint
+            return `upi://pay?pa=${UPI_ID}&pn=${payeeName}&am=${amount}&tid=${transactionId}&cu=INR`;
+        }
+        
+        
+        // ** NEW: Admin Update/Edit Logic **
+
+        function toggleEdit(id) {
+            const card = document.getElementById(`history-card-${id}`);
+            // Security Check: Only allow toggle if admin is unlocked (redundant due to button display, but safe)
+            if (localStorage.getItem(ADMIN_LOCAL_KEY) !== "true") {
+                alert('Unauthorized.');
+                return;
+            }
+            const isEditing = card.classList.toggle('editing');
+            
+            if (isEditing) {
+                // If switching to edit mode, focus on the first input
+                card.querySelector('.edit-repairName').focus();
+            }
+        }
+
+        function updateRecord(id) {
+            if (localStorage.getItem(ADMIN_LOCAL_KEY) !== "true") {
+                alert('Unauthorized.');
+                return;
+            }
+            
+            const card = document.getElementById(`history-card-${id}`);
+            
+            const historyData = getHistoryData();
+            const recordIndex = historyData.findIndex(item => item.id === id);
+
+            if (recordIndex === -1) {
+                alert('Error: Record not found.');
+                return;
+            }
+            
+            // Collect updated values
+            const updatedRecord = {
+                ...historyData[recordIndex], // Keep existing data
+                repairName: card.querySelector('.edit-repairName').value.trim(),
+                date: card.querySelector('.edit-date').value.trim(),
+                timeSlot: card.querySelector('.edit-timeSlot').value.trim(),
+                amount: card.querySelector('.edit-amount').value.trim(),
+                status: card.querySelector('.edit-status').value,
+                description: card.querySelector('.edit-description').value.trim(),
+                // Keep customer details consistent, but they are NOT editable in the card.
+            };
+
+            if (!updatedRecord.repairName || !updatedRecord.date) {
+                alert('Repair name and date are required fields.');
+                return;
+            }
+
+            // Save the updated record
+            historyData[recordIndex] = updatedRecord;
+            saveHistoryData(historyData);
+            
+            // Re-render the view for Admin
+            renderHistoryView(null);
+            
+            alert('Record Updated successfully ✔');
+        }
+        
+    // ** CRITICAL FIX: Delete Single Record **
+function deleteRecord(id) {
+    const isAdminVerified = localStorage.getItem(ADMIN_LOCAL_KEY) === "true";
+
+    if (!isAdminVerified) {
+        alert('Unauthorized.');
+        return;
+    }
+    
+    if (!confirm(`Are you sure you want to permanently delete record ID: ${id}?`)) {
+        return;
+    }
+    
+    let historyData = getHistoryData();
+    
+    // Log before operation for debugging
+    console.log("Attempting to delete ID:", id);
+    console.log("Initial history size:", historyData.length);
+    
+    const initialLength = historyData.length;
+    
+    // CRITICAL FIX: The filter compares the item's ID with the provided ID.
+    // This is the core logic that should remove the record.
+    historyData = historyData.filter(item => item.id !== id);
+    
+    // Check if the length changed
+    if (historyData.length === initialLength) {
+         alert('Error: Record not found for deletion. This usually means the ID on screen does not match the ID in storage. Try DELETE ALL RECORDS or manual cleanup.');
+         // Log the IDs currently in storage for manual verification
+         console.error('Failed to find record with ID:', id, 'in data. Current IDs in storage:', historyData.map(i => i.id));
+         return;
+    }
+
+    // 1. Save the filtered data (DELETION OCCURS HERE)
+    saveHistoryData(historyData);
+    
+    alert('Record Deleted 🗑️');
+    
+    // 2. FORCE RE-RENDER to show the updated list
+    setTimeout(() => {
+        // We are in Admin mode, so we always call with null to show all records
+        renderHistoryView(null); 
+    }, 50); 
+}
+
+        // ** NEW: Delete All Records Function **
+        function deleteAllRecords() {
+            if (localStorage.getItem(ADMIN_LOCAL_KEY) !== "true") {
+                alert('Admin not unlocked');
+                return;
+            }
+            
+            if (!confirm('!!! WARNING !!! This will permanently delete ALL service records. Are you absolutely sure?')) {
+                return;
+            }
+            
+            // Set history data to an empty array and save
+            saveHistoryData([]);
+            
+            alert('ALL Records Deleted from localStorage 🗑️🗑️🗑️');
+            
+            // Re-render the view for Admin (which will now show 'No service history found')
+            renderHistoryView(null);
+        }
+
+
+        // --- General Render History Function ---
+        function renderHistoryView(customerPhone) {
+            const container = document.getElementById('displayHistory');
+            const historyData = getHistoryData();
+            const isAdminVerified = localStorage.getItem(ADMIN_LOCAL_KEY) === "true";
+            
+            let recordsToDisplay;
+
+            if (isAdminVerified && customerPhone === null) {
+                // Admin is logged in (via password unlock) - show all records
+                document.getElementById('historyTitle').textContent = '🛠️ All Service Records (Admin)';
+                recordsToDisplay = historyData; 
+            } else if (customerPhone) {
+                // Customer is logged in - show only their records
+                document.getElementById('historyTitle').textContent = '🛠️ Service History';
+                // Note: The previous logic required item.visible, which is correct for customer view
+                recordsToDisplay = historyData.filter(item => item.phone === customerPhone && item.visible);
+            } else {
+                 // No user/admin logged in, or called without a phone number
+                 container.innerHTML = '<div class="history-card"><i>Please log in to see your service history.</i></div>';
+                 return;
+            }
+
+            if (!recordsToDisplay.length) {
+                container.innerHTML = '<div class="history-card"><i>No service history found.</i></div>';
+                return;
+            }
+            
+            let html = '';
+            // Sort by createdAt descending to show newest first
+            recordsToDisplay.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+            recordsToDisplay.forEach(item => {
+                const currentStatus = item.status || 'Pending'; // Default to Pending if status is missing
+                const isCompleted = currentStatus === 'Completed';
+                const isCancelled = currentStatus === 'Cancelled';
+                const validAmount = parseFloat(item.amount); 
+                const hasAmount = validAmount > 0;
+                
+                // Build the Timeline
+                let timelineHtml = '<div class="status-timeline">';
+                const currentStatusIndex = STATUS_ORDER.indexOf(currentStatus);
+                
+                STATUS_ORDER.forEach((status, index) => {
+                    let pointClass = '';
+                    if (isCancelled) {
+                         // For cancelled, only the first point can be visually marked (as canceled start)
+                         pointClass = index === 0 ? 'cancelled' : ''; 
+                    } else if (isCompleted) {
+                         pointClass = 'completed'; 
+                    } else if (index <= currentStatusIndex) {
+                        pointClass = 'active'; 
+                    }
+
+                    timelineHtml += `<div class="status-point ${pointClass}"></div>`;
+                });
+                timelineHtml += '</div>';
+
+                // Payment button display
+                let paymentButtonHtml = '';
+                if (isCompleted && hasAmount) {
+                    const upiLink = generateUpiLink(validAmount.toFixed(2), item.id); 
+                    paymentButtonHtml = `
+                        <a href="${upiLink}" class="pay-button" target="_blank" onclick="alert('Attempting to open UPI App. Amount: ₹${validAmount.toFixed(2)}')">
+                            Pay ₹${validAmount.toFixed(2)} Now
+                        </a>
+                    `;
+                }
+                
+                 // Inside the renderHistoryView function:
+// ...
+// Admin Buttons - ONLY RENDERED IF isAdminVerified IS TRUE
+let adminButtonsHtml = '';
+if (isAdminVerified) {
+    adminButtonsHtml = `
+        <button class="edit-button" onclick="toggleEdit('${item.id}')">Edit</button>
+        <button class="delete-button" onclick="deleteRecord('${item.id}')">Delete</button>
+    `;
+}
+// ...
+                // Determine display color for status text
+                const statusColor = STATUS_COLOR[currentStatus] || '#ffc700';
+
+                html += `
+                    <div class="history-card" id="history-card-${item.id}">
+                        
+                        <div class="hidden-when-editing">
+                            <b>${item.repairName}</b><br>
+                            <small>Date: ${item.date} | Slot: ${item.timeSlot || 'N/A'}</small><br><br>
+                            
+                            ${isAdminVerified ? `<b>Customer:</b> ${item.customerName || 'N/A'} | <b>Phone:</b> ${item.phone || 'N/A'}<br><br>` : ''}
+
+                            <b>Current Status:</b> <span style="color: ${statusColor}; font-weight: 600;">${currentStatus}</span>
+                            ${timelineHtml}
+
+                            <p><b>Amount:</b> ₹${item.amount || 'N/A'}</p>
+                            <p>${item.description || 'No description provided.'}</p>
+                            
+                            <div class="history-actions">
+                                ${adminButtonsHtml}
+                                ${paymentButtonHtml}
+                            </div>
+                        </div>
+
+                        <div class="edit-form-container">
+                            <h5 style="color: #00ffe0; margin-bottom: 10px;">Edit Record (ID: ${item.id})</h5>
+
+                            <div class="form-control">
+                                <label>Repair Name</label>
+                                <input class="history-admin-input edit-repairName" value="${item.repairName}">
+                            </div>
+                            <div class="form-control">
+                                <label>Date</label>
+                                <input class="history-admin-input edit-date" value="${item.date}">
+                            </div>
+                            <div class="form-control">
+                                <label>Time Slot</label>
+                                <input class="history-admin-input edit-timeSlot" value="${item.timeSlot || ''}">
+                            </div>
+                            <div class="form-control">
+                                <label>Amount (₹)</label>
+                                <input class="history-admin-input edit-amount" value="${item.amount || ''}">
+                            </div>
+                            <div class="form-control">
+                                <label>Status</label>
+                                <select class="history-admin-select edit-status">
+                                    <option value="Booked" ${currentStatus === 'Booked' ? 'selected' : ''}>Booked</option>
+                                    <option value="Confirmed" ${currentStatus === 'Confirmed' ? 'selected' : ''}>Confirmed</option>
+                                    <option value="In Progress" ${currentStatus === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                                    <option value="Completed" ${currentStatus === 'Completed' ? 'selected' : ''}>Completed</option>
+                                    <option value="Cancelled" ${currentStatus === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+                                    <option value="Pending" ${currentStatus === 'Pending' ? 'selected' : ''}>Pending</option>
+                                </select>
+                            </div>
+                            <div class="form-control">
+                                <label>Description</label>
+                                <textarea class="history-admin-input edit-description" rows="2">${item.description || ''}</textarea>
+                            </div>
+
+                            <div style="margin-top:10px" class="row">
+                                <button class="modal-button half" onclick="updateRecord('${item.id}')">Save Changes</button>
+                                <button class="modal-button half" style="background: #555;" onclick="toggleEdit('${item.id}')">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+
+        /* ---------------------- SERVICE BOOKING (Time Slot Logic) ---------------------- */
+        const serviceModal = document.getElementById('serviceModal');
+        const serviceButton = document.getElementById('serviceButton');
+        const closeServiceModalButton = document.getElementById('closeServiceModal');
+        const steps = {
+            1: document.getElementById('step1'),
+            2: document.getElementById('step2'),
+            3: document.getElementById('step3')
+        };
+        let finalWaLink = "";
+
+        function showBookingStep(stepNumber) {
+            Object.values(steps).forEach(step => step.classList.remove('active'));
+            steps[stepNumber].classList.add('active');
+            if (stepNumber === 1) {
+                document.getElementById('serviceList').scrollTop = 0;
+            }
+        }
+
+        serviceButton.addEventListener('click', () => {
+            serviceModal.classList.add('open');
+            document.body.classList.add('modal-open'); // FIX: Lock body scroll
+            showBookingStep(1);
+            document.getElementById('confirmationMessage').style.display = 'none';
+            document.getElementById('bookServiceButton').style.display = 'block';
+            
+            // Pre-fill booking details if user is logged in
+            const user = getCurrentUser();
+            if (user) {
+                document.getElementById('bookingName').value = user.name;
+                document.getElementById('bookingPhone').value = user.phone;
+                document.getElementById('bookingAddress').value = user.address;
+            }
+            
+            // Set min date for booking to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('bookingDate').min = today;
+        });
+
+        closeServiceModalButton.addEventListener('click', () => {
+            serviceModal.classList.remove('open');
+            document.body.classList.remove('modal-open'); // FIX: Unlock body scroll
+        });
+
+        document.getElementById('serviceList').addEventListener('click', (e) => {
+            if (e.target.tagName === 'LI') {
+                selectedService = e.target.getAttribute('data-service');
+                document.getElementById('selectedServiceText').textContent = selectedService;
+                
+                // Clear date and slot selection on service change
+                document.getElementById('bookingDate').value = ''; 
+                document.getElementById('bookingTimeSlot').value = '';
+                
+                showBookingStep(2);
+            }
+        });
+
+        // Update Continue button logic to include date/time slot
+        document.getElementById('continueToStep3').addEventListener('click', () => {
+            const name = document.getElementById('bookingName').value.trim();
+            const phone = document.getElementById('bookingPhone').value.trim();
+            const address = document.getElementById('bookingAddress').value.trim();
+            const date = document.getElementById('bookingDate').value.trim();
+            const timeSlot = document.getElementById('bookingTimeSlot').value;
+            
+            if (!name || !address || !date || !timeSlot) {
+                alert('Please fill in your Name, Address, Preferred Date, and Time Slot to continue.');
+                return;
+            }
+
+            if (phone.length < 10 || !/^\d+$/.test(phone)) {
+                alert('Please enter a valid Phone Number (at least 10 digits).');
+                return;
+            }
+
+            // Display final selected values
+            document.getElementById('finalService').textContent = selectedService;
+            document.getElementById('finalDate').textContent = date;
+            document.getElementById('finalTimeSlot').textContent = timeSlot;
+            
+            // Format WhatsApp message to include time slot
+            const message = `*NEW SERVICE BOOKING REQUEST*%0A%0A*Service:* ${selectedService}%0A*Date:* ${date}%0A*Time Slot:* ${timeSlot}%0A*Name:* ${name}%0A*Customer Phone:* ${phone}%0A*Address:* ${address}%0A*Payment:* Cash on Delivery (COD)%0A%0A_Awaiting confirmation for service._`;
+            
+            finalWaLink = `https://wa.me/${OPERATOR_PHONE}?text=${message}`;
+
+            showBookingStep(3);
+        });
+
+        document.getElementById('bookServiceButton').addEventListener('click', () => {
+            document.getElementById('bookServiceButton').style.display = 'none';
+            
+            const confirmationMessage = document.getElementById('confirmationMessage');
+            const sendConfirmationLink = document.getElementById('sendConfirmationLink');
+
+            sendConfirmationLink.href = finalWaLink;
+            confirmationMessage.style.display = 'block';
+
+            window.open(finalWaLink, '_blank');
+        
+        /* ---------------------- MISC HANDLERS (Original Logic Retained) ---------------------- */
+        // Chat on WhatsApp button
+        });
+
+        document.getElementById("whatsappLink").addEventListener("click", function () {
+            const link = `https://wa.me/${OPERATOR_PHONE}`;
+            window.open(link, "_blank");
+        });
+        
+        // UPI Pay Link 
+        document.getElementById("upiPayLink").addEventListener("click", function (event) {
+            event.preventDefault(); 
+            // NOTE: This general link will not have a pre-filled amount.
+            const upiLink = `upi://pay?pa=${UPI_ID}&pn=Proneet&mc=0000&tid=&tr=&cu=INR`;
+            window.open(upiLink, "_blank");
+            
+            const qrContainer = document.getElementById("qrCodeContainer");
+            if (qrContainer.classList.contains('show')) {
+                qrContainer.classList.remove('show');
+            } else {
+                 qrContainer.classList.add('show');
+            }
+        });
+
+
+// --- UTILITY FUNCTION: Admin Session Reset ---
+/**
+ * Forces the termination of the active Admin session by clearing the
+ * 'ownerVerified_v1' key from local storage. Useful for debugging/resetting.
+ */
+function resetAdminSession() {
+    localStorage.removeItem(ADMIN_LOCAL_KEY); // ADMIN_LOCAL_KEY is "ownerVerified_v1"
+    alert("Admin session cleared via console/utility function.");
+    // Optional: Refresh the page to immediately reflect the change
+    // window.location.reload(); 
+}
+// --- END UTILITY FUNCTION ---
+
+
+
+
+
+
+        /* ---------------------- INITIALIZATION ---------------------- */
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = getCurrentUser();
+            updateUI(user);
+        });
+
+
+
+
+/* ===========================================================
+   ELECTROBOT - Advanced Client-Side JS Chat Widget (Expert-First)
+   - Single-file JavaScript (no backend required)
+   - Gemini primary (with retries/backoff/timeouts)
+   - Google Custom Search fallback & filtering
+   - OpenAI fallback summarizer (optional)
+   - Expert-first mode + local knowledge base for common repairs
+   - Always returns a helpful user-facing answer (no raw error messages)
+   - Typing animation, New Chat, Clear History, and basic logging
+   =========================================================== */
+
+/* =================== CONFIG - Insert/replace keys =================== */
+/* NOTE: Embedding API keys in client-side JS is insecure for production.
+   This file provides best-effort functionality for development/testing.
+   For production, put keys on a server and proxy requests. */
+const CONFIG = {
+  GEMINI_API_KEY: "AIzaSyCDdmwhW7ztrtDsR9-stU1NMrLpz8R0uh8",        // Gemini key
+  GEMINI_MODEL: "gemini-pro",                                       // Gemini model name/path
+  GOOGLE_API_KEY: "AIzaSyDKaZAHsw6ldmi80IoS2UnbljEoSiX2hTQ",        // Google Custom Search API key
+  SEARCH_ENGINE_ID: "2487a1b39dee24fde",                            // Google CX (Programmable Search Engine)
+  OPENAI_API_KEY: "sk-proj-sgFPFarVxlaAPJLSouJTDPh3Chh6LQrp0o-...", // Optional OpenAI fallback (paste if available)
+  MAX_GOOGLE_RESULTS: 6,
+  MAX_GEMINI_RETRIES: 3,
+  GEMINI_TIMEOUT_MS: 10000,
+  GOOGLE_TIMEOUT_MS: 9000,
+  OPENAI_TIMEOUT_MS: 10000,
+  TYPING_DELAY_MS: 5,
+  DEBUG: false
+};
+
+ 
+
+/* =================== Utilities =================== */
+function log(...args) { if (CONFIG.DEBUG) console.debug("[ElectroBot]", ...args); }
+function now() { return new Date().toISOString(); }
+function sleep(ms) { return new Promise(res => setTimeout(res, ms)); }
+
+/* Fetch with timeout (AbortController) */
+async function fetchWithTimeout(url, opts = {}, timeout = 10000) {
+  const controller = new AbortController();
+  const id = setTimeout(() => controller.abort(), timeout);
+  try {
+    const res = await fetch(url, { ...opts, signal: controller.signal });
+    return res;
+  } finally {
+    clearTimeout(id);
+  }
+}
+
+/* Safe trimming & fallback */
+function s(text) { return (text || "").toString().trim(); }
+
+/* Minimal domain filter for low-quality sources */
+const LOW_QUALITY_DOMAINS = [
+  "reddit.com", "pinterest.", "blogspot.", "answers.yahoo.com", "quora.com"
+];
+function isLowQuality(url) {
+  try {
+    const u = new URL(url);
+    return LOW_QUALITY_DOMAINS.some(d => u.hostname.includes(d));
+  } catch (e) {
+    return false;
+  }
+}
+
+/* Simple intent detection (repair/how-to vs general) */
+function detectIntent(text) {
+  const t = text.toLowerCase();
+  const repairKeywords = ["fix", "repair", "replace", "how to fix", "not working", "broken", "won't", "doesn't work", "stopped"];
+  const howToKeywords = ["how to", "how do i", "how do you", "how should i", "how to replace", "how to fix"];
+  const purchaseKeywords = ["buy", "purchase", "where to buy", "price", "cost", "cheap", "cheap replacement"];
+  const searchKeywords = ["wikipedia", "wiki", "define", "what is", "who is", "latest", "news", "article", "paper", "research"];
+  if (repairKeywords.some(k => t.includes(k)) || howToKeywords.some(k => t.includes(k))) return "repair";
+  if (purchaseKeywords.some(k => t.includes(k))) return "purchase";
+  if (searchKeywords.some(k => t.includes(k))) return "search";
+  return "general";
+}
+
+/* Typing animation: progressively fill element with text */
+function typeText(el, fullText, delay = CONFIG.TYPING_DELAY_MS) {
+  el.textContent = "";
+  let i = 0;
+  const length = fullText.length;
+  return new Promise(resolve => {
+    const id = setInterval(() => {
+      i++;
+      el.textContent = fullText.slice(0, i);
+      el.parentElement.scrollIntoView({ behavior: "smooth", block: "end" });
+      if (i >= length) {
+        clearInterval(id);
+        resolve();
+      }
+    }, delay);
+  });
+}
+
+
+
+
+
+/* =================== Local Knowledge Base (expert-first fallback) ===================
+   Provide high-quality, vetted step-by-step answers for common repair intents.
+   You can expand this KB with more topics (keyed by simple keywords).
+   This ensures immediate expert answers even when web APIs fail or give noisy results.
+   ================================================================================ */
+
+
+ 
+
+
+
+
+const LOCAL_KB = {
+  "fridge thermostat": {
+    title: "How to fix a refrigerator thermostat (expert steps)",
+    summary: "A concise technician-style guide to inspect, test, and replace a refrigerator thermostat safely.",
+    steps: [
+      "Safety first: Unplug the refrigerator or switch off its circuit at the breaker before touching anything.",
+      "Locate the thermostat: Usually inside the fridge behind the temperature control dial or under a small plastic housing near the door jamb. Consult your model manual if unsure.",
+      "Inspect the sensor bulb/capillary: The thin metal tube (capillary) should be intact and mounted against the evaporator or inner wall. Look for kinks, dents, or frost build-up.",
+      "Test with the dial: Turn the thermostat from low (warm) to high (cold) and listen for a *click* — the mechanical thermostat should click when making contact. No click usually indicates a faulty thermostat.",
+      "Bypass test (advanced, be cautious): Carefully disconnect the two thermostat wires and momentarily connect them together (use insulated connectors). If the compressor starts, the thermostat is faulty. Reconnect wires after test.",
+      "Check for icing/frost: If evaporator coils are iced, defrost fully (24 hours or use a hairdryer carefully) and check if thermostat senses correctly afterward.",
+      "Replace the thermostat: Remove the knob, unscrew mounting screws, disconnect wires (note positions), install the replacement part of the same OEM number, secure, and reattach the capillary.",
+      "After installation: Restore power, set thermostat to mid-range, allow 24 hours to stabilize, and monitor temperatures.",
+      "When not to DIY: If your fridge has digital controls/PCBs or sealed systems (refrigerant), or you're uncomfortable with electrical tests — call a qualified technician."
+    ],
+    tools: ["Screwdrivers (Phillips/flat)", "Multimeter", "Insulated wire connectors", "Hairdryer (for defrost)", "Replacement thermostat (matching part number)"],
+    cost: "Part ₹499–₹1,600; technician ₹300–₹1,000 (varies by location and model).",
+    warnings: [
+      "Always unplug appliance before working on electrical components.",
+      "Never puncture sealed refrigerant lines — that requires certified service.",
+      "If you see corrosion or burned wiring, contact a technician."
+    ],
+    canonicalLinks: [
+      "https://www.familyhandyman.com/project/how-to-replace-a-refrigerator-thermostat/",
+      "https://www.repairclinic.com/RepairHelp/How-To-Replace-Thermostat-On-A-Refrigerator/1250"
+    ]
+  },
+
+ 
+"geyser heating element": {
+    title: "How to fix a geyser heating element that is not working",
+    summary: "Step-by-step guide to troubleshoot a geyser heating element, test continuity, and replace safely.",
+    steps: [
+      "Turn off power supply at the breaker and unplug the geyser.",
+      "Remove cover and inspect the heating element for visible damage or burn marks.",
+      "Test heating element using a multimeter for continuity; replace if faulty.",
+      "Ensure water inlet valve is open and water supply is adequate.",
+      "Turn on power and test geyser; monitor water temperature."
+    ],
+    tools: ["Screwdriver", "Multimeter", "Replacement heating element", "Insulated gloves"],
+    cost: "Heating element ₹800–₹2,500; Technician ₹500–₹1,200",
+    warnings: [
+      "Always turn off electricity before opening the geyser.",
+      "Never touch live wires or terminals."
+    ]
+  },
+
+
+"geyser not heating": {
+  title: "How to fix a geyser that is not heating water",
+  summary: "Step-by-step guide to troubleshoot geyser heating problems, check thermostat and heating element, and replace safely.",
+  steps: [
+    "Turn off power supply at the breaker and unplug the geyser.",
+    "Check the heating element for visible damage or burn marks.",
+    "Test heating element using a multimeter for continuity; replace if faulty.",
+    "Check the thermostat for proper operation; test with multimeter and replace if needed.",
+    "Ensure water inlet valve is open and water supply is adequate.",
+    "Turn on power and test geyser; monitor water temperature."
+  ],
+  tools: [
+    "Screwdriver",
+    "Multimeter",
+    "Replacement heating element",
+    "Replacement thermostat",
+    "Insulated gloves"
+  ],
+  cost: "Heating element ₹800–₹2,500; Thermostat ₹500–₹1,500; Technician ₹500–₹1,200",
+  warnings: [
+    "Always switch off electricity before opening the geyser.",
+    "Never touch live wires or terminals.",
+    "Do not attempt repairs if you are not confident; call a qualified technician."
+  ],
+  canonicalLinks: [
+    "https://www.familyhandyman.com/project/how-to-replace-a-water-heater-element/",
+    "https://www.repairclinic.com/RepairHelp/How-To-Replace-A-Water-Heater-Element/1286"
+  ]
+},
+
+
+"geyser light on but no water output": {
+  title: "Geyser is heating but no water output",
+  summary: "Guide to troubleshoot a geyser that heats water but does not deliver water properly.",
+  steps: [
+    "Turn off power and water supply to the geyser before inspection.",
+    "Check the water inlet valve: Ensure it is fully open and not blocked.",
+    "Inspect the outlet pipe and taps for clogs or sediment buildup.",
+    "Check if any check valves or flow restrictors in the piping are stuck or faulty.",
+    "Examine the pressure relief valve; a stuck valve may restrict water flow.",
+    "Flush the geyser tank if sediment has accumulated inside, blocking water flow.",
+    "Turn on water supply and power; test water output at the tap."
+  ],
+  tools: [
+    "Wrench",
+    "Screwdriver",
+    "Bucket for flushing",
+    "Replacement inlet/outlet valves if needed",
+    "Teflon tape"
+  ],
+  cost: "Valve ₹200–₹600; Technician ₹400–₹1,200; Flushing and minor plumbing ₹300–₹800",
+  warnings: [
+    "Always turn off electricity before opening the geyser.",
+    "Never try to open a pressurized tank without shutting off water supply.",
+    "If water flow issue persists, call a qualified plumber or technician."
+  ],
+  canonicalLinks: [
+    "https://www.familyhandyman.com/project/how-to-flush-a-water-heater/",
+    "https://www.repairclinic.com/RepairHelp/Water-Flow-Problems-With-A-Water-Heater/1448"
+  ]
+},
+
+"geyser electric shock": {
+  title: "Geyser giving electric shock when touched",
+  summary: "Step-by-step guide to troubleshoot and fix a geyser that gives electric shock due to wiring or earthing issues.",
+  steps: [
+    "Turn off the main power supply immediately to prevent accidents.",
+    "Do not touch the geyser until the electricity is off.",
+    "Check if the geyser is properly earthed; a missing or damaged earth wire can cause shocks.",
+    "Inspect the internal wiring for exposed wires, loose connections, or burnt insulation.",
+    "Test the heating element and thermostat for leakage using a multimeter (only if you are trained).",
+    "Replace faulty wires, insulation, or earth connections as needed.",
+    "After repairs, turn on power and carefully test by touching the geyser with proper earthing."
+  ],
+  tools: [
+    "Insulated gloves",
+    "Multimeter",
+    "Screwdriver",
+    "Replacement wires and connectors"
+  ],
+  cost: "Technician ₹500–₹1,500; Earthing repair ₹300–₹800",
+  warnings: [
+    "Always turn off electricity before inspecting or touching the geyser.",
+    "Do not attempt repairs if you are not confident; call a qualified electrician.",
+    "Electric shocks can be fatal; ensure proper earthing is in place."
+  ],
+  canonicalLinks: [
+    "https://www.electricaltechnology.org/2018/06/electric-shock-water-heater.html",
+    "https://www.familyhandyman.com/project/electric-shock-prevention-tips/"
+  ]
+},
+
+
+
+"geyser water leakage": {
+    title: "How to Fix geyser water leakage from tank, valves, or joints",
+    summary: "Guide to detect and fix leaks in geysers from joints, valves, or tank.",
+    steps: [
+      "Turn off water supply and power before inspection.",
+      "Check pressure relief valve and tighten or replace if faulty.",
+      "Inspect pipe connections and Teflon tape sealing at joints.",
+      "If tank is leaking, it usually requires replacement of the geyser."
+    ],
+    tools: ["Wrench", "Teflon tape", "Screwdriver", "Replacement valve orv geyser"],
+    cost: "Valve ₹200–₹600; Technician ₹300–₹800; New geyser ₹5,000–₹12,000",
+    warnings: [
+      "Do not attempt to repair a leaking tank yourself; contact a technician."
+    ]
+  // <-- NO COMMA here if this is the last entry
+},
+
+
+
+
+
+
+"ac not cooling": {
+  title: "How to Fix an AC That Is Not Cooling",
+  summary: "Step-by-step technician guide to diagnose and fix an air conditioner that is not cooling properly.",
+  steps: [
+    "1. Check Thermostat Settings: Ensure the temperature is set lower than the room temperature and the AC is in 'cool' mode.",
+    "2. Verify Voltage Supply: Make sure the AC is receiving proper voltage. Use a multimeter to check voltage at the AC input.",
+    "3. Inspect Air Filters: Dirty or clogged air filters restrict airflow. Clean or replace filters as needed.",
+    "4. Clean Condenser Coils: Dust and debris on the outdoor condenser coil can reduce cooling efficiency. Clean carefully with water or coil cleaner.",
+    "5. Check Refrigerant Levels: Low refrigerant will prevent proper cooling. Detect leaks and refill only through a certified technician.",
+    "6. Ensure Vents Are Open: Make sure all indoor vents are unobstructed for proper airflow.",
+    "7. Inspect Compressor: If the compressor is not running, check capacitor and electrical connections. Replace faulty components if necessary (requires technician).",
+    "8. Check for Ice Formation: Ice on evaporator coils reduces cooling. Thaw manually, check airflow and refrigerant, and call technician if problem persists."
+  ],
+  tools: [
+    "Screwdrivers (Phillips/Flathead)",
+    "Multimeter",
+    "Vacuum pump (for refrigerant, certified use)",
+    "Coil cleaning kit",
+    "Insulated gloves",
+    "Refrigerant leak detector"
+  ],
+  cost: "Filter cleaning ₹100–₹300; Capacitor replacement ₹200–₹800; Technician service ₹500–₹2,500; Refrigerant refill ₹1,500–₹4,000; Compressor replacement ₹4,000–₹15,000",
+  warnings: [
+    "Always turn off electricity before inspecting internal components.",
+    "Do not attempt refrigerant refill yourself; use certified technician only.",
+    "Handle capacitors carefully; they store electricity even when AC is off.",
+    "Improper cleaning of condenser coils can damage fins or tubing."
+  ],
+  canonicalLinks: [
+    "https://www.familyhandyman.com/project/how-to-troubleshoot-an-ac-unit/",
+    "https://www.hvac.com/air-conditioner-repair/"
+  ]
+},
+
+
+"ac not turning on": {
+  title: "How to Fix an AC That Is Not Turning On",
+  summary: "Step-by-step guide to troubleshoot an air conditioner that fails to power on.",
+  steps: [
+    "1. Check Main Power Supply: Ensure the AC is properly plugged in and the main power switch is on.",
+    "2. Inspect Fuse or Circuit Breaker: Check for blown fuses or tripped breakers. Replace fuses or reset breakers as needed.",
+    "3. Verify Remote and Batteries: Ensure the remote is working and batteries are functional.",
+    "4. Examine Internal Wiring: Inspect wiring connections in the indoor unit and outdoor unit for loose, burnt, or damaged wires.",
+    "5. Test Capacitor: If the AC hums but does not start, the start/run capacitor may be faulty. Replace if necessary (requires technician).",
+    "6. Check Internal PCB: If all above is fine, the control board (PCB) may be faulty. Only a certified technician should replace or repair PCB."
+  ],
+  tools: [
+    "Screwdrivers (Phillips/Flathead)",
+    "Multimeter",
+    "Insulated gloves",
+    "Replacement fuses",
+    "Capacitor (if needed, handled by technician)"
+  ],
+  cost: "Fuse ₹50–₹150; Capacitor replacement ₹200–₹800; Technician service ₹500–₹2,500",
+  warnings: [
+    "Always turn off electricity before inspecting internal components.",
+    "Do not touch live wires or terminals.",
+    "PCB repairs should only be done by certified technicians."
+  ],
+  canonicalLinks: [
+    "https://www.familyhandyman.com/project/how-to-troubleshoot-an-ac-unit/",
+    "https://www.hvac.com/air-conditioner-repair/"
+  ]
+},
+
+
+
+"ac water leakage": {
+  title: "How to Fix Water Leakage from AC Indoor Unit",
+  summary: "Step-by-step guide to diagnose and repair water leakage from an indoor AC unit.",
+  steps: [
+    "1. Turn Off Power: Always switch off electricity before inspecting the AC unit.",
+    "2. Inspect Drain Pipe: Check the drainage pipe for clogs or blockages. Clear any debris to allow proper water flow.",
+    "3. Clean Drain Pan: Remove the indoor unit cover and clean the drain pan to prevent overflow.",
+    "4. Check Indoor Unit Tilt: Ensure the indoor unit is mounted with a slight tilt towards the drain outlet for proper drainage.",
+    "5. Examine Insulation: Inspect pipe insulation around the refrigerant lines to prevent condensation dripping.",
+    "6. Replace Damaged Pipes or Fittings: If drain pipes or joints are cracked or leaking, replace them.",
+    "7. Test AC Operation: Turn power back on, run AC, and monitor for proper water drainage."
+  ],
+  tools: [
+    "Screwdrivers (Phillips/Flathead)",
+    "Wrench",
+    "Pipe cleaning brush",
+    "Bucket",
+    "Replacement drain pipe or fittings"
+  ],
+  cost: "Pipe cleaning ₹100–₹300; Replacement drain pipe/fittings ₹200–₹800; Technician service ₹500–₹1,500",
+  warnings: [
+    "Always turn off electricity before inspecting the AC.",
+    "Do not attempt major internal repairs without proper training.",
+    "Ensure proper water drainage to prevent damage to ceilings or walls."
+  ],
+  canonicalLinks: [
+    "https://www.familyhandyman.com/project/how-to-fix-an-air-conditioner-leak/",
+    "https://www.hvac.com/air-conditioner-repair/"
+  ]
+},
+
+"ac unusual noise": {
+  title: "How to Fix Unusual Noise from an AC Unit",
+  summary: "Step-by-step guide to diagnose and repair common causes of noise in air conditioners.",
+  steps: [
+    "1. Turn Off Power: Always switch off electricity before inspecting the AC unit.",
+    "2. Inspect Fan Blades: Check indoor and outdoor fan blades for dirt, damage, or misalignment. Clean or replace if needed.",
+    "3. Tighten Screws and Bolts: Loose screws in the indoor or outdoor unit can cause rattling or vibration. Tighten all mounting screws and brackets.",
+    "4. Check Compressor and Motor: Humming, grinding, or knocking sounds may indicate motor or compressor issues. Inspect for wear, and replace faulty components if necessary (technician required).",
+    "5. Lubricate Bearings: If fan or motor bearings are dry, apply appropriate lubricant to reduce noise.",
+    "6. Inspect Ducts and Vents: Noise can transmit through loose ducts or blocked vents. Secure ducts and clear any obstructions.",
+    "7. Test AC: After adjustments, turn the AC on and check if noise persists. Call a technician for persistent or internal mechanical issues."
+  ],
+  tools: [
+    "Screwdrivers (Phillips/Flathead)",
+    "Wrench",
+    "Lubricant oil",
+    "Multimeter",
+    "Replacement fan blades or motor (if needed)"
+  ],
+  cost: "Lubricant ₹50–₹200; Fan blade replacement ₹300–₹800; Technician service ₹500–₹2,500; Motor replacement ₹2,000–₹7,000",
+  warnings: [
+    "Always turn off electricity before inspecting internal components.",
+    "Do not attempt to open the compressor or sealed parts yourself.",
+    "If noise persists after basic fixes, call a certified technician to avoid further damage."
+  ],
+  canonicalLinks: [
+    "https://www.hvac.com/air-conditioner-repair/",
+    "https://www.familyhandyman.com/project/how-to-troubleshoot-an-ac-unit/"
+  ]
+},
+
+
+
+"ac bad smell": {
+  title: "How to Fix Bad Smell from an AC Unit",
+  summary: "Step-by-step guide to diagnose and eliminate unpleasant odors from air conditioners.",
+  steps: [
+    "1. Turn Off Power: Always switch off electricity before inspecting the AC unit.",
+    "2. Check Air Filters: Remove and clean air filters. Replace them if they are heavily soiled or moldy.",
+    "3. Inspect Drain Pan and Drainage Pipe: Stagnant water in the drain pan or clogged drain pipe can cause musty odors. Clean the pan and clear any blockages.",
+    "4. Examine Evaporator Coil: Mold or mildew on the evaporator coil can produce a bad smell. Clean with a mild disinfectant or AC coil cleaner.",
+    "5. Inspect Ducts: If your AC is ducted, check ducts for mold, dust, or debris. Clean or disinfect as needed.",
+    "6. Run AC on Fan Mode: After cleaning, run the AC on fan mode for 10–15 minutes to dry any remaining moisture.",
+    "7. Use AC Sanitizers (Optional): Use mild AC-safe disinfectants or sanitizers to prevent future odors."
+  ],
+  tools: [
+    "Screwdrivers (Phillips/Flathead)",
+    "Vacuum cleaner or brush",
+    "Mild disinfectant or AC coil cleaner",
+    "Replacement air filters",
+    "Bucket and cleaning cloth"
+  ],
+  cost: "Filter cleaning/replacement ₹100–₹500; Coil cleaning ₹300–₹800; Technician service ₹500–₹1,500",
+  warnings: [
+    "Always turn off electricity before inspecting internal components.",
+    "Do not use harsh chemicals that may damage AC components.",
+    "Ensure proper drying to prevent mold regrowth."
+  ],
+  canonicalLinks: [
+    "https://www.familyhandyman.com/project/how-to-troubleshoot-an-ac-unit/",
+    "https://www.hvac.com/air-conditioner-repair/"
+  ]
+},
+
+
+"ac remote not working": {
+  title: "How to Fix an Air Conditioner Remote That Isn’t Working",
+  summary: "Step-by-step guide to troubleshoot AC remote issues including unresponsive buttons, IR signal problems, and pairing errors.",
+  steps: [
+    "1. Check Batteries: Remove the batteries and inspect for corrosion. Replace with fresh batteries if necessary.",
+    "2. Ensure Proper Polarity: Make sure the batteries are inserted with correct positive and negative alignment.",
+    "3. Test IR Signal: Use a smartphone camera to check if the IR LED at the front of the remote lights up when a button is pressed.",
+    "4. Clean Remote Contacts: If buttons are sticky, open the remote (if safe) and clean contacts with a soft cloth or rubbing alcohol.",
+    "5. Reset Remote: Some remotes have a reset button or require removing batteries for a few minutes to reset.",
+    "6. Re-pair Remote (Smart/Universal ACs): Follow the AC manual to re-pair the remote with the indoor unit.",
+    "7. Test Remote: After troubleshooting, test all functions to ensure proper operation.",
+    "8. Call Technician: If the remote is still unresponsive, consider purchasing a replacement remote or contacting the AC manufacturer for a compatible unit."
+  ],
+  tools: [
+    "Fresh batteries",
+    "Screwdriver (if opening remote)",
+    "Soft cloth or cotton swabs",
+    "Rubbing alcohol"
+  ],
+  cost: "Batteries ₹50–₹150; Remote replacement ₹500–₹2,000; Technician service ₹300–₹800",
+  warnings: [
+    "Do not open battery compartment with power connected to AC.",
+    "Avoid spilling liquids inside the remote.",
+    "Use only compatible replacement remotes for your AC model."
+  ],
+  canonicalLinks: [
+    "https://www.hvac.com/air-conditioner-repair/",
+    "https://www.familyhandyman.com/project/how-to-troubleshoot-an-ac-unit/"
+  ]
+},
+
+
+
+
+"ac electrical fault/shock": {
+  title: "How to Fix Electrical Faults or Shocks in an AC Unit",
+  summary: "Step-by-step guide to troubleshoot AC electrical issues safely, including shocks, short circuits, burnt wiring, or PCB problems.",
+  steps: [
+    "1. Turn Off Power: Immediately switch off the AC and disconnect from the main power supply.",
+    "2. Verify Earthing: Ensure the AC unit is properly earthed. Poor or missing earthing is a common cause of shocks.",
+    "3. Inspect Power Cord and Plug: Look for cuts, frays, or exposed wires. Replace damaged cords immediately.",
+    "4. Check Internal Wiring: Open the AC (if trained and safe) to inspect for loose, burnt, or melted wires. Tighten connections or replace wires as needed.",
+    "5. Examine PCB and Components: Burnt traces or damaged relays can cause shocks. Replace faulty PCB or call a certified technician.",
+    "6. Inspect Capacitors and Fuses: Faulty capacitors or blown fuses can lead to electrical hazards. Replace if defective.",
+    "7. Test with Multimeter: Carefully test voltage at different points (with power off) to ensure proper grounding and continuity.",
+    "8. Call Certified Technician: For persistent shocks, PCB repairs, or refrigerant-related issues, contact a professional. Do not attempt high-voltage repairs yourself."
+  ],
+  tools: [
+    "Multimeter",
+    "Insulated gloves",
+    "Screwdrivers (Phillips/Flathead)",
+    "Replacement fuses and wires",
+    "Insulated pliers"
+  ],
+  cost: "Technician service ₹500–₹2,500; PCB replacement ₹2,000–₹8,000; Wiring repair ₹300–₹1,000",
+  warnings: [
+    "Always turn off electricity before opening the AC unit.",
+    "Never touch live wires or terminals without insulated gloves.",
+    "Do not attempt PCB or high-voltage repairs if you are untrained.",
+    "Improper repairs can result in serious injury or fire."
+  ],
+  canonicalLinks: [
+    "https://www.familyhandyman.com/project/how-to-troubleshoot-an-ac-unit/",
+    "https://www.hvac.com/air-conditioner-repair/"
+  ]
+},
+
+
+"ac refrigerant leak": {
+  title: "How to Detect and Fix AC Refrigerant Leaks",
+  summary: "Step-by-step guide to troubleshoot refrigerant leaks, detect leaks safely, and refill or repair the system using certified methods.",
+  steps: [
+    "1. Identify Symptoms: AC not cooling properly, ice formation on evaporator, hissing sound, or high energy consumption can indicate a leak.",
+    "2. Turn Off Power: Switch off AC and disconnect from mains before inspection.",
+    "3. Visual Inspection: Look for oily residue on pipes, joints, or coils — refrigerant leaks often leave oily marks.",
+    "4. Use Leak Detection Methods: Apply a refrigerant leak detector or use soapy water on joints and pipes to spot bubbling.",
+    "5. Seal Minor Leaks: Small leaks in copper tubing can sometimes be sealed using manufacturer-approved sealants, but this is temporary.",
+    "6. Call Certified Technician: Major leaks require professional service. Technician will repair leaks, vacuum the system, and recharge with the correct refrigerant type and quantity.",
+    "7. Test AC After Repair: Ensure proper cooling, no hissing, and stable compressor operation."
+  ],
+  tools: [
+    "Refrigerant leak detector",
+    "Soap water spray",
+    "Screwdrivers",
+    "Insulated gloves",
+    "Vacuum pump and manifold gauge (for certified technicians)"
+  ],
+  cost: "Leak detection ₹300–₹800; Minor sealant repair ₹500–₹1,500; Refrigerant refill ₹1,500–₹4,000; Technician service ₹500–₹2,500",
+  warnings: [
+    "Never attempt to refill refrigerant yourself — it requires certified training and safety precautions.",
+    "Handle refrigerants carefully; improper handling can cause frostbite, inhalation hazards, or environmental damage.",
+    "Do not attempt to puncture or open sealed AC tubing."
+  ],
+  canonicalLinks: [
+    "https://www.hvac.com/air-conditioner-repair/",
+    "https://www.familyhandyman.com/project/how-to-troubleshoot-an-ac-unit/"
+  ]
+},
+
+
+
+
+"ac compressor issue": {
+  title: "How to Diagnose and Fix AC Compressor Problems",
+  summary: "Step-by-step guide to troubleshoot AC compressor issues including non-starting, humming, overheating, and faulty capacitor problems.",
+  steps: [
+    "1. Identify Symptoms: AC not cooling, loud humming, frequent tripping of circuit breaker, or warm air from vents can indicate compressor issues.",
+    "2. Turn Off Power: Disconnect AC from mains before inspecting any internal components.",
+    "3. Check Capacitor: A faulty start or run capacitor can prevent the compressor from starting. Test capacitor with a multimeter and replace if defective.",
+    "4. Inspect Wiring: Look for loose, burnt, or corroded connections leading to the compressor. Tighten or replace wiring as necessary.",
+    "5. Verify Overload Protector: Ensure the compressor's thermal overload switch has not tripped or failed.",
+    "6. Check Refrigerant Levels: Low refrigerant can cause the compressor to overheat and shut down. Have a certified technician check and refill.",
+    "7. Test Compressor Resistance: Using a multimeter, measure compressor windings for continuity. Open or shorted windings indicate compressor failure.",
+    "8. Call Certified Technician: Internal compressor repairs are complex. Replacement or advanced repairs must be done by trained personnel.",
+    "9. Post-Repair Test: After capacitor, wiring, or refrigerant issues are fixed, run the AC to ensure normal operation and cooling performance."
+  ],
+  tools: [
+    "Multimeter",
+    "Insulated gloves",
+    "Screwdrivers",
+    "Replacement capacitor",
+    "Wrench set"
+  ],
+  cost: "Capacitor ₹200–₹800; Wiring repair ₹300–₹1,000; Technician service ₹500–₹3,000; Compressor replacement ₹4,000–₹15,000",
+  warnings: [
+    "Never touch live AC terminals without proper insulation.",
+    "Do not attempt to repair the internal compressor yourself if untrained.",
+    "Incorrect capacitor or refrigerant handling can damage the compressor."
+  ],
+  canonicalLinks: [
+    "https://www.hvac.com/air-conditioner-repair/",
+    "https://www.familyhandyman.com/project/how-to-troubleshoot-an-ac-unit/"
+  ]
+},
+
+"ac ice formation": {
+  title: "How to Fix Ice Formation on AC Evaporator Coil",
+  summary: "Step-by-step troubleshooting guide to resolve ice buildup on evaporator coil caused by airflow issues, low refrigerant, thermostat problems, or dirty components.",
+  steps: [
+    "1. Turn Off AC Immediately: Switch off the AC unit and allow the ice to melt completely. Do NOT remove ice forcefully as it can damage fins and coils.",
+    "2. Check Air Filter: A clogged filter restricts airflow and causes ice. Remove the filter, wash or replace it, and reinstall once dry.",
+    "3. Inspect Evaporator Coil: If the coil is dirty, clean gently using coil cleaner or a soft brush. Poor airflow over dirty coils creates icing.",
+    "4. Check Blower Fan: Ensure the indoor blower fan is running correctly. Weak or non-running fan motors prevent proper airflow.",
+    "5. Verify Thermostat Settings: Set temperature between 22–26°C. Very low settings can trigger coil icing.",
+    "6. Inspect Refrigerant Level: Low refrigerant reduces pressure and causes freezing. Call a certified technician to test and refill refrigerant if necessary.",
+    "7. Check Airflow Obstructions: Ensure air vents are open and not blocked by furniture or dust.",
+    "8. Check Drain Line and Pan: Blocked drainage can cause moisture build-up and freezing. Clean drain pipe and pan.",
+    "9. Restart and Monitor: After full defrost and cleaning, restart AC and observe cooling performance. If icing reappears, internal leaks or compressor issues must be checked."
+  ],
+  tools: [
+    "Soft brush",
+    "Fin comb",
+    "Coil cleaner spray",
+    "Wet/dry vacuum (for drainage)",
+    "Multimeter (for fan/thermostat check)"
+  ],
+  cost: "Filter cleaning ₹100–₹300; Coil cleaning ₹400–₹1,200; Refrigerant refill ₹1,500–₹4,000; Fan motor replacement ₹1,200–₹3,500",
+  warnings: [
+    "Do not operate the AC while ice is present — this can permanently damage the compressor.",
+    "Do not refill refrigerant without leak detection first.",
+    "Avoid bending evaporator coil fins while cleaning — they are delicate."
+  ],
+  canonicalLinks: [
+    "https://www.familyhandyman.com/project/how-to-troubleshoot-an-ac-unit/",
+    "https://www.hvac.com/air-conditioner-repair/"
+  ]
+},
+
+
+
+"ac warm air": {
+  title: "How to Fix AC Blowing Warm Air Instead of Cooling",
+  summary: "Complete troubleshooting guide for an AC unit blowing warm or hot air due to airflow issues, refrigerant leak, compressor fault, or thermostat problems.",
+  steps: [
+    "1. Check Thermostat Settings: Ensure the mode is set to 'Cool' and temperature set between 22–26°C. Incorrect settings or faulty thermostat can cause warm air.",
+    "2. Inspect Air Filter: Remove and clean/replace clogged filters. Restricted airflow prevents cooling and forces warm air circulation.",
+    "3. Check Outdoor Unit: Ensure condenser fan is running. Clear dust, debris, or obstruction around outdoor unit to restore heat exchange.",
+    "4. Check Refrigerator/Coil Dirt: Dirty evaporator or condenser coils trap heat and reduce cooling. Clean both coils carefully using coil cleaner.",
+    "5. Check for Refrigerant Leak: Low refrigerant causes poor cooling and warm air. Look for oil marks on pipes or hissing sound. Call technician for leak test and refill.",
+    "6. Check Compressor Operation: Listen for humming or clicking noise from outdoor unit. If compressor isn’t starting, test capacitor and replace if faulty.",
+    "7. Check Circuit Breaker: Reset the breaker if tripped. If it trips repeatedly, wiring or compressor may be shorting.",
+    "8. Inspect Indoor Blower Motor: Weak or non-running fan cannot push cool air through vents. Test blower capacitor and motor, replace if needed.",
+    "9. Check Drain Blockage: Excess water may freeze coils and cause warm air. Melt ice, clean drain pipe, and restart AC.",
+    "10. Test Temperature Sensor: A damaged sensor near evaporator coil sends wrong signals. Adjust or replace if loose or broken."
+  ],
+  tools: [
+    "Multimeter",
+    "Coil cleaning spray",
+    "Soft brush",
+    "Replacement capacitor",
+    "Fin comb",
+    "Insulated gloves"
+  ],
+  cost: "Filter cleaning ₹100–₹300; Gas refill ₹1,500–₹4,000; Capacitor ₹200–₹800; Fan motor ₹1,200–₹3,500; Compressor replacement ₹4,000–₹15,000",
+  warnings: [
+    "Do not refill refrigerant without detecting and fixing the leak first.",
+    "Avoid opening sealed compressor components without certification.",
+    "Turn off power supply before working on wiring or capacitors."
+  ],
+  canonicalLinks: [
+    "https://www.familyhandyman.com/project/how-to-troubleshoot-an-ac-unit/",
+    "https://www.hvac.com/air-conditioner-repair/"
+  ]
+},
+
+
+
+"ac control panel not responding": {
+  title: "AC Display / Control Panel Not Responding",
+  summary: "Troubleshoot when the AC's front display or buttons are unresponsive or the control panel does not react.",
+  steps: [
+    "Turn off the AC and isolate power from the mains for 2–5 minutes to allow the electronics to fully reset, then power it back on.",
+    "Check the main power supply and MCB for tripped breakers or loose connections; reset or tighten as needed.",
+    "Verify that the remote is working (replace batteries) — sometimes the panel looks unresponsive but AC responds to remote commands.",
+    "Look for child-lock or demo mode in the manual; disable if enabled (many units hide this behind a long-press combo).",
+    "Inspect the control panel area for moisture or condensation. If wet, keep power off and dry fully before testing.",
+    "Open the indoor unit cover (only if you are comfortable) and inspect panel wiring and connectors for loose, corroded, or burnt contacts; tighten or clean them.",
+    "Check internal fuses near the control board; replace blown fuses with the exact rating.",
+    "If the display is dim/faint, the panel backlight or power regulator may be failing — this usually requires board-level repair or replacement.",
+    "If buttons are physically stuck or worn, clean contacts or replace the membrane/button assembly.",
+    "If all basic checks fail, the front display board or main PCB may be faulty — contact a qualified technician for diagnosis and board replacement."
+  ],
+  tools: [
+    "Screwdrivers (Phillips/flat)",
+    "Multimeter",
+    "Insulated gloves",
+    "Contact cleaner (electronic safe)",
+    "Replacement fuses (exact rating)"
+  ],
+  cost: "Basic checks/parts ₹100–₹500; Fuse or small wiring repair ₹200–₹800; Display board or PCB replacement ₹2,000–₹8,000; Technician visit ₹500–₹2,000",
+  warnings: [
+    "Always turn off mains power before opening the indoor unit or touching wiring.",
+    "Do not attempt PCB soldering or high-voltage repairs unless you are trained.",
+    "Avoid using harsh liquids on the panel; use electronic-safe contact cleaner for connectors.",
+    "If you smell burning or see smoke, turn off power immediately and call a technician."
+  ],
+  canonicalLinks: [
+    "https://www.hvac.com/air-conditioner-repair/",
+    "https://www.familyhandyman.com/project/how-to-troubleshoot-an-ac-unit/"
+  ]
+},
+
+
+
+"ac short cycling": {
+  title: "AC Keeps Turning Off and On (Short Cycling)",
+  summary: "Troubleshooting when the AC repeatedly turns on and off every few minutes and does not run continuously.",
+  steps: [
+    "Check thermostat placement — if located near sunlight, kitchen heat, or vents, it may misread room temperature. Relocate or block direct airflow.",
+    "Clean air filters — clogged filters restrict airflow, causing overheating and auto-shutdown. Wash or replace filters.",
+    "Check condenser (outdoor) coils — dirt buildup reduces cooling efficiency and causes compressor overload. Clean coils carefully.",
+    "Ensure proper airflow around the outdoor unit — remove obstructions like walls, plants, or covers near the condenser.",
+    "Check if the AC capacity matches the room size — oversized ACs cool too fast and cycle frequently.",
+    "Inspect fan motor and capacitor — weak capacitors or faulty fan motors cause overheating and early shutoff; replace if required.",
+    "Check refrigerant level — low gas causes frosting and compressor protection trips. Requires technician service.",
+    "Check temperature sensor/thermistor — if loose or faulty, it reads incorrect temperature and causes short cycling.",
+    "Verify high/low voltage supply using a multimeter — unstable voltage can trigger PCB protective shutdown.",
+    "Reset AC — disconnect power for 5 minutes and restart to clear temporary overload errors."
+  ],
+  tools: [
+    "Multimeter",
+    "Screwdriver set",
+    "Fin & coil cleaning brush",
+    "Capacitor testing meter (optional)",
+    "Insulated gloves"
+  ],
+  cost: "Filter cleaning ₹150–₹300; Coil cleaning ₹400–₹900; Capacitor ₹200–₹800; Gas refill ₹1,500–₹4,000; Sensor/thermistor ₹300–₹800; Technician service ₹500–₹2,000",
+  warnings: [
+    "Always disconnect the AC from power before inspection.",
+    "Do not attempt gas refilling without a certified technician.",
+    "Short cycling can permanently damage the compressor if ignored.",
+    "Check voltage before restarting after an overload trip."
+  ],
+  canonicalLinks: [
+    "https://www.hvac.com/air-conditioner-repair/",
+    "https://www.familyhandyman.com/project/how-to-troubleshoot-an-ac-unit/"
+  ]
+},
+
+
+
+"ac water dripping inside": {
+  title: "AC Water Dripping Inside Room",
+  summary: "Fix for indoor water leakage caused by drain blockage, improper installation, frozen coils, cracked tray, or low gas levels.",
+  steps: [
+    "Turn off the AC and disconnect the power plug to avoid electrical hazards.",
+    "Check and clean the air filters — clogged filters cause ice formation and water overflow. Wash with mild soap and dry before reinstalling.",
+    "Inspect the drainage pipe — remove the drain pipe at the back of the indoor unit and blow air or flush water through it to remove dirt and algae.",
+    "Check the drain tray/drain pan — inspect for cracks or rust; replace if water is collecting and overflowing.",
+    "Ensure indoor unit has correct tilt — slightly downward towards the drain outlet to allow proper flow. Adjust bracket if not tilted.",
+    "Clean the evaporator coil — dirt buildup causes ice formation. Use coil cleaner or call a technician for deep cleaning.",
+    "Check for ice buildup — melted ice causes water dripping. Let the unit rest for 3–5 hours and restart. If ice forms again, suspect low gas.",
+    "Check refrigerant level — low gas causes coil freezing and water dripping when ice melts. Requires technician refill.",
+    "Inspect drainage outlet outside the building — ensure the pipe end is not blocked or submerged in water."
+  ],
+  tools: [
+    "Screwdriver",
+    "Wet/dry vacuum or pressure blower",
+    "Cleaning brush",
+    "Mild detergent",
+    "Insulated gloves",
+    "Silicone sealant (if tray cracked)"
+  ],
+  cost: "Drain cleaning ₹200–₹500; Coil cleaning ₹400–₹900; Drain tray replacement ₹300–₹900; Gas refill ₹1,500–₹4,000; Technician visit ₹300–₹800",
+  warnings: [
+    "Always cut power before opening the AC unit to avoid shock.",
+    "Do not use sharp objects to remove ice, it can damage fins and gas pipes.",
+    "Excess water leakage may damage walls or electrical wiring — fix immediately."
+  ],
+  canonicalLinks: [
+    "https://www.familyhandyman.com/project/how-to-troubleshoot-an-ac-unit/",
+    "https://www.hvac.com/air-conditioner-repair/"
+  ]
+},
+
+"ac smokes or sparks": {
+  title: "AC Smokes or Sparks Coming Out",
+  summary: "Critical electrical and mechanical fault involving burning smell, visible sparks, or smoke from AC indoor/outdoor unit. Requires immediate shutdown to prevent fire hazards.",
+  steps: [
+    "Turn off the AC immediately from the main power switch or circuit breaker. Do NOT attempt to restart.",
+    "Inspect for burning smell around wiring, PCB, or indoor/outdoor fan motor. Do not touch any melted components.",
+    "Check wiring connections and power socket for burning marks or loose contacts. Replace damaged wiring.",
+    "Inspect capacitor and fan motor for overheating or bulging—replace if damaged.",
+    "Check compressor terminals and relay for short circuits or sparks. Call a technician for testing with a multimeter.",
+    "Ensure no water is leaking into electrical components—water leakage can cause sparks.",
+    "Inspect PCB board for burnt tracks or components—replace or repair PCB if burnt.",
+    "If smoke came from indoor fan motor, replace fan, fan bearings, or lubrication parts.",
+    "If smoke came from outdoor unit, check condenser fan motor, contactor relay, and compressor overload protector.",
+    "Do not restart the AC until the source of smoke or sparking is repaired."
+  ],
+  tools: [
+    "Insulated screwdriver",
+    "Multimeter",
+    "Wiring tape",
+    "Replacement capacitors",
+    "Replacement fan motor",
+    "Fire extinguisher (electrical rated)",
+    "Insulated gloves"
+  ],
+  cost: "Wiring repair ₹200–₹800; Capacitor ₹200–₹800; Fan motor ₹1,200–₹3,000; PCB repair ₹800–₹3,500; Compressor terminal repair ₹1,000–₹4,000; Technician visit ₹400–₹900",
+  warnings: [
+    "STOP using immediately if you see smoke or sparks—can cause fire and electric shock.",
+    "Never pour water on a smoking AC; use a CO2 fire extinguisher for safety.",
+    "Do not touch burnt wiring or PCB without turning off power completely.",
+    "Sparking indicates severe internal electrical failure—requires professional repair."
+  ],
+  canonicalLinks: [
+    "https://www.hvac.com/air-conditioner-repair/",
+    "https://www.familyhandyman.com/project/how-to-troubleshoot-an-ac-unit/"
+  ]
+},
+
+
+
+
+
+"ac fan not working but compressor running": {
+  title: "AC Fan Not Working but Compressor Running",
+  summary: "The compressor runs but the fan does not spin, causing poor cooling, overheating, or AC shutting down. Usually due to capacitor failure, fan motor damage, blockage, or wiring issues.",
+  steps: [
+    "Turn off the AC and disconnect power from the main supply to avoid electric shock.",
+    "Check the fan blades manually by spinning them gently using a stick or insulated object. If stuck, the fan motor bearings may be jammed and need replacement.",
+    "Inspect the capacitor located near the fan motor—look for bulging, leaking, or burnt smell. Replace if faulty; a weak capacitor prevents fan start.",
+    "Check wiring and connections to the fan motor and capacitor for loose or burnt wires. Tighten or replace if damaged.",
+    "Listen for humming sound: If compressor hums but fan doesn’t spin even with help, the fan motor is failing and needs replacement.",
+    "Check outdoor unit ventilation—remove dust, leaves, or debris blocking the fan.",
+    "Test fan motor with multimeter for continuity—if open circuit or high resistance, replace motor.",
+    "Check PCB relay and contactor powering the fan; repair/replace if not sending power to motor.",
+    "Do not allow the AC to run without the fan—it causes compressor overheating and complete failure."
+  ],
+  tools: [
+    "Multimeter",
+    "Screwdriver set",
+    "Capacitor tester",
+    "Replacement capacitor (2uF–45uF, depending on model)",
+    "Replacement fan motor",
+    "Insulated gloves"
+  ],
+  cost: "Capacitor ₹200–₹800; Fan motor ₹1,500–₹4,500; Wiring repair ₹150–₹600; PCB relay ₹400–₹1,200; Technician visit ₹300–₹800",
+  warnings: [
+    "Do NOT run AC when compressor works but fan is stopped—can permanently damage the compressor.",
+    "Always turn off power before touching fan blades or wires.",
+    "Avoid forcing the fan blade with hand; use a tool for safety."
+  ],
+  canonicalLinks: [
+    "https://www.hvac.com/air-conditioner-repair/",
+    "https://www.familyhandyman.com/project/how-to-troubleshoot-an-ac-unit/"
+  ]
+},
+
+
+
+
+"ac low airflow": {
+  title: "AC Low Airflow Problem — Troubleshooting and Repair Guide",
+  summary: "Reduced airflow from the AC indoor unit causes poor cooling, uneven temperature, ice buildup, noise, and high electricity usage. Most common causes include clogged filters, blocked coils, weak fan motor, duct issues, or improper installation.",
+  steps: [
+    "Turn off the AC and remove the front cover. Check the air filter for dust blockage. Clean with water and let dry completely before reinstalling.",
+    "Inspect the evaporator coil for dirt, fungus, or ice buildup. Clean carefully using coil cleaner or call technician for deep cleaning.",
+    "Check indoor blower fan speed settings via remote. Ensure fan is set to medium or high.",
+    "Check airflow direction and ensure air outlet vents are open and not blocked by curtains or furniture.",
+    "Inspect blower fan blades for dust buildup—clean if needed to restore smooth flow.",
+    "Check blower motor condition if airflow is extremely weak even after cleaning. Weak motor or capacitor may need replacement.",
+    "Inspect ducting (for duct AC models) for leaks, bends, crushed pipes, or insulation damage. Repair or replace duct sections if needed.",
+    "Check for low refrigerant levels which can cause coil icing that blocks airflow. Call technician to check for leaks and refill gas.",
+    "Make sure outdoor unit is getting proper ventilation. Clean condenser fins and check outdoor fan for correct speed.",
+    "Check indoor filter sensor or airflow sensor malfunction on smart AC models — reset AC or replace faulty sensor."
+  ],
+  tools: [
+    "Vacuum cleaner / blower",
+    "Fin comb and coil cleaner",
+    "Multimeter",
+    "Screwdriver set",
+    "Replacement motor or capacitor (if needed)"
+  ],
+  cost: "Filter cleaning ₹100–₹300; Deep cleaning ₹500–₹1,500; Fan motor ₹1,500–₹4,000; Gas refill ₹1,500–₹4,000; Duct repair ₹300–₹1,800",
+  warnings: [
+    "Do not operate the AC with clogged filters or frozen coils — can damage compressor.",
+    "Avoid using sharp tools on aluminium fins to prevent coil damage.",
+    "Turn off main power before opening and cleaning indoor or outdoor units."
+  ],
+  canonicalLinks: [
+    "https://www.hvac.com/air-conditioner-repair/",
+    "https://www.familyhandyman.com/project/how-to-troubleshoot-an-ac-unit/"
+  ]
+},
+
+
+
+"ac strange odors persist": {
+  title: "AC Strange Odors Persist After Cleaning — Troubleshooting Guide",
+  summary: "Persistent bad smells from AC even after cleaning usually indicate mold, bacteria growth, stagnant water, or dirty ductwork. Proper inspection and deep cleaning or repair is required.",
+  steps: [
+    "Turn off the AC and unplug from the main supply to ensure safety.",
+    "Remove and inspect air filters. Wash with water and mild detergent, and let them dry completely before reinstalling.",
+    "Check the evaporator coil and drain pan for mold, mildew, or dirt. Clean using a commercial coil cleaner or mild disinfectant solution.",
+    "Inspect the condensate drain line for blockage or stagnant water. Flush the line with water and mild bleach solution to remove algae or bacteria.",
+    "If ducts are installed, inspect for mold or dust buildup inside ducts. Professional duct cleaning may be required.",
+    "Check if indoor humid conditions are causing mold growth — use dehumidifier if necessary.",
+    "Replace any old or waterlogged insulation in ductwork that may harbor bacteria or odors.",
+    "Run the AC on fan mode for 30 minutes after cleaning to dry all components and prevent moisture-related odors.",
+    "If smell persists, the blower motor or fan housing may have contamination — clean or replace if required.",
+    "Consider using AC-specific deodorizing sprays or UV light sterilizers for long-term odor prevention."
+  ],
+  tools: [
+    "Vacuum cleaner / blower",
+    "Fin comb and coil cleaner",
+    "Mild detergent or disinfectant",
+    "Screwdriver set",
+    "Bleach solution",
+    "UV sterilizer (optional)"
+  ],
+  cost: "Filter cleaning ₹100–₹300; Coil cleaning ₹500–₹1,500; Duct cleaning ₹2,000–₹6,000; Professional odor removal ₹1,000–₹3,500",
+  warnings: [
+    "Always turn off AC power before cleaning internal components.",
+    "Avoid using harsh chemicals that may corrode aluminum fins or plastic parts.",
+    "Do not attempt to open sealed ducts without proper tools or protective gear."
+  ],
+  canonicalLinks: [
+    "https://www.familyhandyman.com/project/how-to-clean-your-air-conditioner/",
+    "https://www.hvac.com/air-conditioner-repair/"
+  ]
+},
+
+"ac freezing frequently": {
+  title: "AC Freezing Frequently — Troubleshooting and Repair Guide",
+  summary: "When your AC freezes frequently, it usually indicates airflow problems, low refrigerant, dirty coils, or thermostat issues. Quick action prevents compressor damage and restores cooling efficiency.",
+  steps: [
+    "Turn off the AC and unplug it from the power supply to avoid electrical hazards.",
+    "Check and clean air filters. Clogged filters restrict airflow and can cause freezing.",
+    "Inspect evaporator coil for dirt or ice buildup. Clean coil carefully using a coil cleaner or soft brush.",
+    "Ensure indoor fan/blower is working correctly. A weak or stopped fan can lead to freezing.",
+    "Check refrigerant levels. Low refrigerant causes evaporator coil to freeze. Call a certified technician for refill and leak repair.",
+    "Inspect thermostat settings. Extremely low temperature or malfunctioning thermostat may contribute to freezing.",
+    "Check if airflow vents are blocked or closed — open all vents for proper circulation.",
+    "Inspect condensate drain pipe for blockage. Blocked drainage may cause water accumulation and freezing.",
+    "Avoid running AC in extremely cold conditions or low outdoor temperature — some units may freeze if temperature drops below design limit.",
+    "After cleaning and inspection, run AC in fan-only mode for 30 minutes to melt any ice before restarting cooling mode."
+  ],
+  tools: [
+    "Screwdrivers (Phillips/Flathead)",
+    "Fin comb and coil cleaner",
+    "Vacuum cleaner / blower",
+    "Multimeter",
+    "Insulated gloves"
+  ],
+  cost: "Filter cleaning ₹100–₹300; Coil cleaning ₹500–₹1,500; Refrigerant refill ₹1,500–₹4,000; Fan motor replacement ₹1,500–₹4,000; Technician service ₹500–₹2,500",
+  warnings: [
+    "Do not attempt to operate AC with ice buildup — it can damage the compressor.",
+    "Always turn off power before cleaning or inspecting internal components.",
+    "Low refrigerant requires certified technician — do not attempt DIY refill."
+  ],
+  canonicalLinks: [
+    "https://www.familyhandyman.com/project/how-to-troubleshoot-an-ac-unit/",
+    "https://www.hvac.com/air-conditioner-repair/"
+  ]
+},
+
+
+"ac sensor temperature inaccuracy": {
+  title: "AC Sensor or Temperature Inaccuracy — Troubleshooting Guide",
+  summary: "Temperature inaccuracy or faulty sensor issues can cause AC to cool too much, too little, or behave erratically. Diagnosing the sensor and thermostat ensures proper operation.",
+  steps: [
+    "Turn off AC power and unplug the unit to ensure safety before inspection.",
+    "Check the room temperature sensor placement. Sensors too close to sunlight, vents, or heaters may give false readings.",
+    "Inspect the sensor for visible damage, loose connections, or corrosion.",
+    "Test sensor resistance with a multimeter. Compare readings to manufacturer specifications. Replace if readings are out of range.",
+    "Check thermostat calibration. Incorrect calibration may cause temperature discrepancies; recalibrate if possible.",
+    "Inspect PCB connections that interface with the sensor — ensure no burnt traces, loose wires, or damaged connectors.",
+    "After repair or replacement, allow AC to run in cooling mode and verify that the room reaches and maintains the desired temperature.",
+    "If problem persists, the sensor or control board may be faulty — call a certified technician."
+  ],
+  tools: [
+    "Multimeter",
+    "Screwdrivers (Phillips/Flathead)",
+    "Insulated gloves",
+    "Replacement temperature sensor (if required)",
+    "Manufacturer service manual"
+  ],
+  cost: "Sensor replacement ₹800–₹2,500; Technician service ₹500–₹1,500",
+  warnings: [
+    "Always disconnect power before inspecting or touching sensor and PCB.",
+    "Handle sensors carefully; avoid bending or damaging the probe.",
+    "Do not attempt PCB repairs without proper training — high voltage risk."
+  ],
+  canonicalLinks: [
+    "https://www.hvac.com/air-conditioner-repair/",
+    "https://www.familyhandyman.com/project/how-to-troubleshoot-an-ac-unit/"
+  ]
+},
+
+ 
+"cooler not cooling": {
+  title: "Cooler Not Cooling — Troubleshooting Guide",
+  summary: "Step-by-step guide to fix a cooler that is not producing cold air.",
+  steps: [
+    "Check water tank level and fill if low.",
+    "Inspect cooling pads for dirt or clogging; clean or replace if needed.",
+    "Verify fan operation; ensure it rotates freely.",
+    "Check water pump for proper function and unclog any blocked lines.",
+    "Ensure proper voltage supply and connections."
+  ],
+  tools: ["Screwdriver", "Multimeter", "Insulated gloves", "Replacement water pads"],
+  cost: "Water pads ₹150–₹500; Technician ₹300–₹800",
+  warnings: [
+    "Always disconnect power before inspecting or cleaning.",
+    "Do not touch water or wet components while powered."
+  ],
+  canonicalLinks: [
+    "https://www.familyhandyman.com/project/how-to-troubleshoot-an-evaporative-cooler/"
+  ]
+},
+
+"cooler motor not running": {
+  title: "Cooler Motor Not Running — Repair Guide",
+  summary: "How to troubleshoot cooler motor issues including capacitor and wiring faults.",
+  steps: [
+    "Turn off power and unplug cooler.",
+    "Check main power supply and connections.",
+    "Inspect motor capacitor for damage; test with a multimeter.",
+    "Test motor winding for continuity; replace motor if faulty.",
+    "Ensure fan blades are not jammed."
+  ],
+  tools: ["Screwdriver", "Multimeter", "Replacement capacitor or motor", "Insulated gloves"],
+  cost: "Motor/capacitor ₹800–₹3,000; Technician ₹300–₹1,000",
+  warnings: [
+    "Disconnect power before touching motor or electrical parts.",
+    "Handle capacitor carefully; it can store charge even when off."
+  ],
+  canonicalLinks: [
+    "https://www.electronicrepairguide.com/air-cooler-repair"
+  ]
+},
+
+
+
+"cooler water leakage": {
+  title: "Cooler Water Leakage — Fix Guide",
+  summary: "Detect and repair leaks from cooler tank, pipes, or joints.",
+  steps: [
+    "Turn off power and drain water tank.",
+    "Inspect tank and drain pipe for cracks or loose fittings.",
+    "Check Teflon tape or seals at joints; tighten or replace if faulty.",
+    "Replace damaged components if necessary."
+  ],
+  tools: ["Wrench", "Screwdriver", "Teflon tape", "Replacement tank/pipe"],
+  cost: "Replacement parts ₹200–₹1,000; Technician ₹300–₹800",
+  warnings: [
+    "Always disconnect electricity before inspecting leaks.",
+    "Do not use cooler with leaking water; risk of electric shock."
+  ],
+  canonicalLinks: [
+    "https://www.familyhandyman.com/project/how-to-troubleshoot-an-evaporative-cooler/"
+  ]
+},
+
+
+
+"cooler unusual noise": {
+  title: "Cooler Making Unusual Noise — Repair Guide",
+  summary: "Step-by-step guide to troubleshoot noisy cooler motors or fan blades.",
+  steps: [
+    "Turn off power and unplug cooler.",
+    "Check for loose fan blades or screws; tighten if needed.",
+    "Inspect motor for debris or dust; clean and lubricate bearings.",
+    "Replace worn or damaged fan blades.",
+    "Ensure motor is mounted securely without vibration."
+  ],
+  tools: ["Screwdriver", "Lubricant oil", "Insulated gloves"],
+  cost: "Lubricant ₹100–₹300; Replacement fan ₹200–₹800; Technician ₹300–₹800",
+  warnings: [
+    "Disconnect power before inspecting or cleaning motor/fan.",
+    "Do not operate cooler with damaged fan blades."
+  ],
+  canonicalLinks: [
+    "https://www.electronicrepairguide.com/air-cooler-repair"
+  ]
+},
+
+
+"cooler electrical shock": {
+  title: "Cooler Electrical Shock or Short Circuit — Safety Guide",
+  summary: "Fixing electrical faults in coolers that may cause shocks or tripping.",
+  steps: [
+    "Turn off main power and unplug cooler.",
+    "Inspect wiring, switches, and plug for damage or exposed wires.",
+    "Ensure cooler is properly earthed.",
+    "Replace burnt wires, switches, or damaged components.",
+    "Do not attempt internal PCB repairs unless certified; call a technician if needed."
+  ],
+  tools: ["Multimeter", "Screwdriver", "Replacement wires/switches", "Insulated gloves"],
+  cost: "Parts ₹200–₹1,000; Technician ₹400–₹1,000",
+  warnings: [
+    "Never touch live wires or wet components.",
+    "Always check earthing before operating cooler."
+  ],
+  canonicalLinks: [
+    "https://www.electronicrepairguide.com/air-cooler-repair"
+  ]
+},
+
+"cooler weak airflow": {
+  title: "Cooler Weak Airflow — Troubleshooting Guide",
+  summary: "Causes and fixes for reduced airflow in air coolers.",
+  steps: [
+    "Turn off power and unplug cooler.",
+    "Clean air filters and cooling pads; replace if worn out.",
+    "Check fan blades for obstructions or damage.",
+    "Verify motor and capacitor function; replace if faulty.",
+    "Ensure proper water flow to cooling pads for effective air circulation."
+  ],
+  tools: ["Screwdriver", "Multimeter", "Replacement fan/motor", "Cleaning brush"],
+  cost: "Replacement pads/fan ₹200–₹1,000; Technician ₹300–₹800",
+  warnings: [
+    "Disconnect electricity before inspecting or cleaning.",
+    "Do not operate cooler with damaged fan blades or motor."
+  ],
+  canonicalLinks: [
+    "https://www.familyhandyman.com/project/how-to-troubleshoot-an-evaporative-cooler/"
+  ]
+},
+
+"ceiling fan not working": {
+  title: "Ceiling Fan Not Working — Troubleshooting Guide",
+  summary: "Step-by-step guide to troubleshoot a ceiling fan that does not turn on.",
+  steps: [
+    "Turn off power from the main switch.",
+    "Check the wall switch, fuse, and circuit breaker.",
+    "Inspect wiring connections at the ceiling box and fan terminal block.",
+    "Test the fan capacitor with a multimeter; replace if faulty.",
+    "If motor is burnt or defective, replace the fan motor."
+  ],
+  tools: ["Screwdriver", "Multimeter", "Replacement capacitor/motor", "Insulated gloves"],
+  cost: "Capacitor ₹100–₹300; Technician ₹200–₹500; Motor replacement ₹800–₹2,000",
+  warnings: [
+    "Always turn off electricity before touching wires or fan components.",
+    "Do not attempt motor repair without proper knowledge."
+  ],
+  canonicalLinks: [
+    "https://www.familyhandyman.com/project/how-to-fix-a-ceiling-fan/"
+  ]
+},
+
+
+
+"ceiling fan slow airflow": {
+  title: "Ceiling Fan Rotates Slowly — Fix Guide",
+  summary: "How to troubleshoot slow or weak airflow in a ceiling fan.",
+  steps: [
+    "Turn off power and unplug fan.",
+    "Check and clean fan blades; remove dust or debris.",
+    "Inspect capacitor for wear; replace if necessary.",
+    "Lubricate motor bearings if required.",
+    "Ensure proper voltage supply to the fan."
+  ],
+  tools: ["Screwdriver", "Multimeter", "Lubricant oil", "Replacement capacitor"],
+  cost: "Capacitor ₹100–₹300; Technician ₹200–₹500",
+  warnings: [
+    "Always disconnect power before maintenance.",
+    "Avoid touching rotating fan blades while in operation."
+  ]
+},
+
+
+
+
+"ceiling fan noise": {
+  title: "Ceiling Fan Making Unusual Noise — Repair Guide",
+  summary: "Fixing buzzing, rattling, or humming noises from a ceiling fan.",
+  steps: [
+    "Turn off power before inspection.",
+    "Tighten all screws at fan mounting and blades.",
+    "Check for bent or damaged blades; replace if necessary.",
+    "Lubricate motor bearings and clean dust.",
+    "Ensure motor mounting is secure and vibration-free."
+  ],
+  tools: ["Screwdriver", "Lubricant oil", "Insulated gloves"],
+  cost: "Lubricant ₹100–₹300; Replacement blades ₹200–₹600; Technician ₹200–₹500",
+  warnings: [
+    "Do not operate fan with loose or damaged blades.",
+    "Always disconnect power before maintenance."
+  ]
+},
+
+
+"ceiling fan direction issue": {
+  title: "Ceiling Fan Rotates in Wrong Direction — Fix Guide",
+  summary: "Steps to fix a fan that rotates in the wrong direction or does not reverse.",
+  steps: [
+    "Turn off power and unplug fan.",
+    "Locate direction switch on the fan body.",
+    "Check internal wiring connections for the switch.",
+    "Replace faulty direction switch if needed.",
+    "Test fan rotation after installation."
+  ],
+  tools: ["Screwdriver", "Multimeter", "Replacement switch", "Insulated gloves"],
+  cost: "Switch ₹150–₹400; Technician ₹200–₹500",
+  warnings: [
+    "Always turn off electricity before touching switches.",
+    "Do not force blades while testing direction."
+  ]
+},
+
+
+"ceiling fan wobble": {
+  title: "Ceiling Fan Wobbling — Repair Guide",
+  summary: "Fixing a fan that wobbles or shakes during operation.",
+  steps: [
+    "Turn off power and unplug fan.",
+    "Check if blades are balanced; use a blade balancing kit if needed.",
+    "Tighten screws on blades and fan mounting bracket.",
+    "Inspect downrod and motor mount for wear; replace if needed."
+  ],
+  tools: ["Screwdriver", "Blade balancing kit", "Insulated gloves"],
+  cost: "Blade balancing kit ₹200–₹500; Technician ₹200–₹600",
+  warnings: [
+    "Disconnect power before inspecting fan.",
+    "Do not operate fan with bent or loose blades."
+  ]
+},
+
+
+"ceiling fan electrical shock": {
+  title: "Ceiling Fan Causes Electrical Shock — Safety Guide",
+  summary: "Steps to troubleshoot shocks or short circuits from a ceiling fan.",
+  steps: [
+    "Turn off main power and unplug fan.",
+    "Inspect wiring for exposed wires or damage.",
+    "Check grounding/earthing of fan and ceiling box.",
+    "Replace burnt wires or faulty capacitor if needed.",
+    "Do not attempt internal motor PCB repairs; call certified technician."
+  ],
+  tools: ["Multimeter", "Screwdriver", "Replacement wires/capacitor", "Insulated gloves"],
+  cost: "Parts ₹200–₹800; Technician ₹400–₹1,000",
+  warnings: [
+    "Never touch live wires.",
+    "Ensure proper earthing before operation."
+  ]
+},
+
+"table fan not working": {
+  title: "Table Fan Not Working — Troubleshooting Guide",
+  summary: "Step-by-step guide to troubleshoot a table fan that does not turn on.",
+  steps: [
+    "Turn off power and unplug the fan.",
+    "Check the wall switch, plug, and power supply.",
+    "Inspect wiring inside the fan body for loose or burnt connections.",
+    "Test the capacitor with a multimeter; replace if faulty.",
+    "If motor is burnt or defective, replace the fan motor."
+  ],
+  tools: ["Screwdriver", "Multimeter", "Replacement capacitor/motor", "Insulated gloves"],
+  cost: "Capacitor ₹50–₹200; Technician ₹150–₹400; Motor replacement ₹500–₹1,500",
+  warnings: [
+    "Always disconnect power before inspecting the fan.",
+    "Do not attempt motor repair without proper knowledge."
+  ]
+},
+
+"table fan slow airflow": {
+  title: "Table Fan Spins Slowly — Fix Guide",
+  summary: "How to fix a table fan with slow rotation or weak airflow.",
+  steps: [
+    "Turn off power and unplug the fan.",
+    "Clean dust and debris from blades and motor housing.",
+    "Inspect capacitor for wear; replace if necessary.",
+    "Lubricate motor bearings with suitable oil.",
+    "Ensure proper voltage supply to the fan."
+  ],
+  tools: ["Screwdriver", "Lubricant oil", "Replacement capacitor", "Multimeter"],
+  cost: "Capacitor ₹50–₹200; Technician ₹150–₹400",
+  warnings: [
+    "Always disconnect power before maintenance.",
+    "Avoid touching rotating blades during operation."
+  ]
+},
+
+
+
+"table fan noise": {
+  title: "Table Fan Making Unusual Noise — Repair Guide",
+  summary: "Fixing buzzing, rattling, or humming noises from a table fan.",
+  steps: [
+    "Turn off power before inspection.",
+    "Tighten all screws on blades and motor housing.",
+    "Check for bent or damaged blades; replace if necessary.",
+    "Lubricate motor bearings and clean dust.",
+    "Ensure fan is placed on a stable, flat surface to reduce vibration."
+  ],
+  tools: ["Screwdriver", "Lubricant oil", "Replacement blades", "Insulated gloves"],
+  cost: "Lubricant ₹50–₹150; Replacement blades ₹100–₹300; Technician ₹150–₹400",
+  warnings: [
+    "Do not operate fan with loose or damaged blades.",
+    "Always disconnect power before maintenance."
+  ]
+},
+
+"table fan oscillation issue": {
+  title: "Table Fan Oscillation Not Working — Fix Guide",
+  summary: "Steps to fix a table fan that does not oscillate properly.",
+  steps: [
+    "Turn off power and unplug the fan.",
+    "Check the oscillation knob or switch at the back of the motor.",
+    "Inspect internal gear mechanism for wear or damage.",
+    "Clean gears and lubricate with suitable oil.",
+    "Replace faulty oscillation mechanism if required."
+  ],
+  tools: ["Screwdriver", "Lubricant oil", "Replacement oscillation gear"],
+  cost: "Oscillation gear ₹100–₹400; Technician ₹150–₹500",
+  warnings: [
+    "Always turn off power before inspecting internal gears.",
+    "Do not force oscillation mechanism as it may break."
+  ]
+},
+
+"table fan wobble": {
+  title: "Table Fan Wobbling — Repair Guide",
+  summary: "Fixing a table fan that wobbles or shakes during operation.",
+  steps: [
+    "Turn off power and unplug the fan.",
+    "Check if blades are balanced and properly mounted.",
+    "Tighten screws on blade hub and motor housing.",
+    "Ensure fan base is flat and stable on the surface.",
+    "Replace bent blades if necessary."
+  ],
+  tools: ["Screwdriver", "Blade balancing kit"],
+  cost: "Blade balancing kit ₹100–₹300; Technician ₹150–₹400",
+  warnings: [
+    "Do not operate fan with bent or loose blades.",
+    "Always unplug fan before maintenance."
+  ]
+},
+
+"table fan electrical shock": {
+  title: "Table Fan Causes Electrical Shock — Safety Guide",
+  summary: "Steps to troubleshoot electrical shocks or short circuits from a table fan.",
+  steps: [
+    "Turn off main power and unplug the fan.",
+    "Inspect power cord and plug for damage or exposed wires.",
+    "Check internal wiring for loose or burnt connections.",
+    "Ensure proper earthing of fan (if applicable).",
+    "Replace damaged wires or capacitor; call a technician for motor PCB issues."
+  ],
+  tools: ["Multimeter", "Screwdriver", "Replacement wires/capacitor", "Insulated gloves"],
+  cost: "Parts ₹50–₹400; Technician ₹150–₹500",
+  warnings: [
+    "Never touch live wires.",
+    "Ensure proper earthing before operation."
+  ]
+},
+
+
+
+
+ 
+
+  "cctv wired no video": {
+    title: "Wired CCTV No Video — Troubleshooting Guide",
+    summary: "Steps to fix a wired CCTV camera that displays no video on DVR/NVR.",
+    steps: [
+      "Turn off power and unplug the camera.",
+      "Check power supply and voltage (12V DC / 24V AC).",
+      "Inspect coaxial (BNC) or ethernet (RJ45) cables for damage.",
+      "Ensure connectors are properly seated.",
+      "Swap camera with a known working one to isolate the fault.",
+      "Check DVR/NVR input channel configuration."
+    ],
+    tools: ["Multimeter", "Screwdriver", "CCTV tester", "Replacement cables"],
+    cost: "Cables ₹100–₹500; Technician ₹200–₹800",
+    warnings: [
+      "Do not touch live wires.",
+      "Always power off before handling camera or DVR."
+    ]
+  },
+
+  "cctv wired flickering video": {
+    title: "Wired CCTV Flickering Video — Repair Guide",
+    summary: "Fix flickering or unstable video from wired CCTV cameras.",
+    steps: [
+      "Turn off power and unplug the camera.",
+      "Check grounding and ensure proper earthing of DVR/NVR and cameras.",
+      "Inspect coaxial or ethernet cables for wear or poor quality.",
+      "Replace faulty or damaged cables.",
+      "Ensure connectors are clean and securely attached."
+    ],
+    tools: ["Multimeter", "Screwdriver", "Replacement cables"],
+    cost: "Cables ₹100–₹500; Technician ₹150–₹600",
+    warnings: [
+      "Never operate with exposed or damaged wires.",
+      "Ensure grounding is proper to prevent electrical issues."
+    ]
+  },
+
+  "cctv wireless offline": {
+    title: "Wireless CCTV Offline — Troubleshooting Guide",
+    summary: "Steps to bring a wireless CCTV camera back online when disconnected.",
+    steps: [
+      "Ensure camera has power or charged battery.",
+      "Check Wi-Fi signal strength at camera location.",
+      "Verify SSID and password configuration.",
+      "Restart camera and Wi-Fi router if needed.",
+      "Check for IP conflicts or assign static IP for stability.",
+      "Update camera firmware to the latest version."
+    ],
+    tools: ["Smartphone / App", "Multimeter (for power check)"],
+    cost: "Wi-Fi extender ₹500–₹1500; Technician ₹200–₹800",
+    warnings: [
+      "Do not reset the camera while firmware update is in progress.",
+      "Avoid placing cameras too far from Wi-Fi router."
+    ]
+  },
+
+  "cctv wireless lag or delayed video": {
+    title: "Wireless CCTV Lag / Delayed Video — Optimization Guide",
+    summary: "Fix lagging, delayed, or choppy video from wireless CCTV cameras.",
+    steps: [
+      "Check Wi-Fi signal strength and reduce distance to router.",
+      "Switch to a less congested Wi-Fi channel or 5 GHz band if supported.",
+      "Lower camera resolution to reduce bandwidth usage.",
+      "Ensure router firmware is up to date.",
+      "Limit number of devices connected to the same Wi-Fi network."
+    ],
+    tools: ["Smartphone / App", "Wi-Fi analyzer app"],
+    cost: "Wi-Fi router/adapter ₹1000–₹3000; Technician ₹200–₹800",
+    warnings: [
+      "Avoid placing cameras near devices causing interference (microwaves, cordless phones).",
+      "Do not modify camera firmware unofficially."
+    ]
+  },
+
+  "cctv lens blurry or dirty": {
+    title: "CCTV Lens Blurry or Dirty — Maintenance Guide",
+    summary: "Steps to clean and focus CCTV camera for clear video.",
+    steps: [
+      "Turn off power and unplug the camera.",
+      "Clean lens with microfiber cloth or lens cleaning solution.",
+      "Adjust camera focus and iris settings.",
+      "Check for condensation inside camera housing.",
+      "Replace lens if scratched or damaged."
+    ],
+    tools: ["Microfiber cloth", "Lens cleaning solution", "Screwdriver"],
+    cost: "Lens cleaning kit ₹100–₹300; Technician ₹150–₹500",
+    warnings: [
+      "Do not use harsh chemicals on the lens.",
+      "Always power off before handling camera."
+    ]
+  },
+
+ 
+
+  "washing machine not starting": {
+    title: "Washing Machine Not Starting — Troubleshooting Guide",
+    summary: "Steps to fix a washing machine that doesn’t start or respond to controls.",
+    steps: [
+      "Ensure power supply is connected and socket is working.",
+      "Check the power cord and plug for damage.",
+      "Verify the door/lid is properly closed and latch is working.",
+      "Inspect fuse or circuit breaker.",
+      "Try resetting the machine (if it has a reset button).",
+      "Call technician if motor or PCB issue suspected."
+    ],
+    tools: ["Multimeter", "Screwdriver", "Replacement fuse"],
+    cost: "Parts ₹100–₹500; Technician ₹300–₹1200",
+    warnings: [
+      "Do not bypass door lock safety.",
+      "Always unplug before inspection."
+    ]
+  },
+
+  "washing machine not draining": {
+    title: "Washing Machine Not Draining — Repair Guide",
+    summary: "Fixing drainage issues, including water remaining after wash.",
+    steps: [
+      "Turn off power and unplug machine.",
+      "Check and clean drain hose for clogs or kinks.",
+      "Inspect pump for blockage or damage.",
+      "Ensure pump impeller rotates freely.",
+      "Replace faulty pump if necessary."
+    ],
+    tools: ["Screwdriver", "Bucket", "Multimeter (for pump)"],
+    cost: "Pump ₹500–₹1500; Technician ₹400–₹1000",
+    warnings: [
+      "Do not operate without a proper drain connection.",
+      "Always power off before handling the pump."
+    ]
+  },
+
+  "washing machine vibrating excessively": {
+    title: "Washing Machine Excessive Vibration — Repair Guide",
+    summary: "Steps to fix a washing machine that shakes or vibrates during operation.",
+    steps: [
+      "Ensure machine is on a flat, stable surface.",
+      "Check that load is balanced and not overloaded.",
+      "Inspect suspension springs and shock absorbers for wear.",
+      "Tighten any loose bolts or feet.",
+      "Replace damaged suspension components if needed."
+    ],
+    tools: ["Screwdriver", "Wrench", "Leveling tool"],
+    cost: "Suspension parts ₹300–₹1200; Technician ₹400–₹1000",
+    warnings: [
+      "Do not operate on uneven floors.",
+      "Unplug machine before inspecting internal components."
+    ]
+  },
+
+  "washing machine leaking water": {
+    title: "Washing Machine Water Leakage — Repair Guide",
+    summary: "Fix leaks from hoses, door seals, or internal components.",
+    steps: [
+      "Turn off power and water supply.",
+      "Check inlet and drain hoses for cracks or loose connections.",
+      "Inspect door/detergent seals for damage.",
+      "Tighten or replace faulty hoses and seals.",
+      "Check pump and tub for leaks; replace if necessary."
+    ],
+    tools: ["Screwdriver", "Wrench", "Replacement hoses/seals"],
+    cost: "Hoses ₹200–₹500; Seals ₹300–₹800; Technician ₹400–₹1200",
+    warnings: [
+      "Do not use machine with visible leaks.",
+      "Always turn off water supply before repair."
+    ]
+  },
+
+  "washing machine door lock error": {
+    title: "Washing Machine Door Lock Error — Safety Guide",
+    summary: "Steps to troubleshoot door lock issues preventing operation.",
+    steps: [
+      "Turn off machine and unplug.",
+      "Check door latch and lock mechanism for obstruction or damage.",
+      "Clean latch and inspect alignment.",
+      "Test lock continuity with multimeter (for electronic locks).",
+      "Replace faulty door lock assembly if needed."
+    ],
+    tools: ["Screwdriver", "Multimeter", "Replacement lock assembly"],
+    cost: "Door lock ₹500–₹1500; Technician ₹400–₹1000",
+    warnings: [
+      "Never force door open during operation.",
+      "Ensure machine is unplugged before testing electronics."
+    ]
+  },
+
+
+  /* Example additional entries */
+  "washing machine drum": {
+    title: "Basic troubleshooting for a washing machine drum that won't spin",
+    summary: "Quick technician-style checklist for diagnosing a non-spinning drum.",
+    steps: [
+      "Confirm power and door/lid switch: Ensure AC power is present and lid/door latch is engaging.",
+      "Check drive belt (belt-drive models): Inspect for wear or breakage; replace if loose or broken.",
+      "Inspect motor & capacitor (direct drive): Listen for humming - a humming motor may point to a bad start capacitor or motor.",
+      "Check control board & error codes: Modern machines show error codes; note them and consult manual.",
+      "Avoid DIY sealed motor or gearbox repairs: Call technician for complex drivetrain issues."
+    ],
+    tools: ["Screwdrivers", "Multimeter"],
+    cost: "Part costs vary; motor/capacitor replacements range ₹1,200–₹6,000."
+  }
+};
+
+
+
+
+
+
+/* Function to query local KB by matching keywords */
+function queryLocalKB(userText) {
+  const t = userText.toLowerCase();
+  for (const key of Object.keys(LOCAL_KB)) {
+    if (t.includes(key) || key.split(" ").every(w => t.includes(w))) {
+      return LOCAL_KB[key];
+    }
+  }
+  return null;
+}
+
+/* Build a high-quality expert-first answer from KB or AI output */
+function buildExpertAnswerFromKB(kb) {
+  if (!kb) return "";
+  const parts = [];
+  parts.push(`${kb.title}\n`);
+  if (kb.summary) parts.push(kb.summary + "\n");
+  if (kb.steps && kb.steps.length) {
+    parts.push("Step-by-step:");
+    kb.steps.forEach((s, idx) => parts.push(`${idx + 1}. ${s}`));
+  }
+  if (kb.tools) parts.push("\nTools needed: " + kb.tools.join(", "));
+  if (kb.cost) parts.push("\nEstimated cost: " + kb.cost);
+  if (kb.warnings && kb.warnings.length) {
+    parts.push("\nWarnings:");
+    kb.warnings.forEach(w => parts.push(`- ${w}`));
+  }
+  if (kb.canonicalLinks) {
+    parts.push("\nHelpful links:");
+    kb.canonicalLinks.forEach(l => parts.push(`• ${l}`));
+  }
+  return parts.join("\n\n");
+}
+
+/* =================== API Integrations =================== */
+
+/* Gemini call (best-effort client-side). Sends chatHistory as 'contents'. Returns {success, text, error} */
+async function callGemini(chatContents) {
+  // Build endpoint with key
+  const key = CONFIG.GEMINI_API_KEY;
+  const model = CONFIG.GEMINI_MODEL;
+  if (!key || !model) return { success: false, error: "Gemini key/model missing" };
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+
+  // body respects earlier approach: contents array of role/parts
+  const body = {
+    // candidate_count, temperature etc can be added if supported
+    // We'll send the chatContents directly
+    contents: chatContents
+  };
+
+  let attempt = 0;
+  let lastErr = null;
+  while (attempt < CONFIG.MAX_GEMINI_RETRIES) {
+    attempt++;
+    try {
+      log(`Gemini call attempt ${attempt}`);
+      const res = await fetchWithTimeout(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      }, CONFIG.GEMINI_TIMEOUT_MS);
+
+      if (!res.ok) {
+        const text = await res.text().catch(() => "");
+        lastErr = new Error(`HTTP ${res.status} ${res.statusText} ${text}`);
+        log("Gemini non-ok:", lastErr.message);
+        throw lastErr;
+      }
+
+      const data = await res.json();
+      // parse candidate text
+      if (data && Array.isArray(data.candidates) && data.candidates.length > 0) {
+        const candidate = data.candidates[0];
+        const parts = (candidate.content && candidate.content.parts) || candidate.parts || [];
+        const txt = parts.map(p => p.text || p).join("\n").trim();
+        if (txt) return { success: true, text: txt };
+        lastErr = new Error("Gemini returned empty candidate text");
+        throw lastErr;
+      } else {
+        lastErr = new Error("Gemini returned no candidates");
+        throw lastErr;
+      }
+    } catch (err) {
+      log("Gemini attempt error:", err.message || err);
+      lastErr = err;
+      // Exponential backoff
+      await sleep(300 * Math.pow(2, attempt));
+      // Retry loop continues
+    }
+  } // end attempts
+  return { success: false, error: lastErr ? lastErr.message : "Unknown Gemini failure" };
+}
+
+/* Google Custom Search call */
+async function callGoogleSearch(query) {
+  const key = CONFIG.GOOGLE_API_KEY;
+  const cx = CONFIG.SEARCH_ENGINE_ID;
+  if (!key || !cx) return { success: false, error: "Google search key/CX missing" };
+  const url = `https://www.googleapis.com/customsearch/v1?key=${encodeURIComponent(key)}&cx=${encodeURIComponent(cx)}&q=${encodeURIComponent(query)}&num=${CONFIG.MAX_GOOGLE_RESULTS}`;
+
+  try {
+    const res = await fetchWithTimeout(url, { method: "GET" }, CONFIG.GOOGLE_TIMEOUT_MS);
+    if (!res.ok) {
+      const text = await res.text().catch(() => "");
+      throw new Error(`Google HTTP ${res.status} ${res.statusText} ${text}`);
+    }
+    const data = await res.json();
+    const items = Array.isArray(data.items) ? data.items : [];
+    // Filter out low-quality domains and duplicates
+    const seen = new Set();
+    const filtered = [];
+    for (const it of items) {
+      const link = it.link || it.formattedUrl || "";
+      if (!link) continue;
+      if (isLowQuality(link)) continue;
+      // dedupe by title+link
+      const sig = (it.title || "") + "|" + link;
+      if (seen.has(sig)) continue;
+      seen.add(sig);
+      filtered.push({
+        title: s(it.title),
+        snippet: s(it.snippet),
+        link: link,
+        displayLink: it.displayLink || ""
+      });
+    }
+    return { success: true, items: filtered };
+  } catch (err) {
+    log("Google search error:", err.message || err);
+    return { success: false, error: err.message || "Google search failed" };
+  }
+}
+
+/* OpenAI Chat Completions fallback (optional). Returns {success, text, error} */
+async function callOpenAIChat(systemPrompt, userPrompt) {
+  if (!CONFIG.OPENAI_API_KEY) return { success: false, error: "OpenAI key not configured" };
+  try {
+    const res = await fetchWithTimeout("https://api.openai.com/v1/chat/completions", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${CONFIG.OPENAI_API_KEY}`
+      },
+      body: JSON.stringify({
+        model: "gpt-4o-mini",
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userPrompt }
+        ],
+        max_tokens: 400,
+        temperature: 0.2
+      })
+    }, CONFIG.OPENAI_TIMEOUT_MS);
+
+    if (!res.ok) {
+      const txt = await res.text().catch(() => "");
+      throw new Error(`OpenAI HTTP ${res.status} ${res.statusText} ${txt}`);
+    }
+    const data = await res.json();
+    const content = data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+    if (content) return { success: true, text: s(content) };
+    return { success: false, error: "OpenAI returned no content" };
+  } catch (err) {
+    log("OpenAI error:", err.message || err);
+    return { success: false, error: err.message || "OpenAI call failed" };
+  }
+}
+
+/* =================== Response Orchestration (Expert-first hybrid) =================== */
+
+/* Build final user-facing response:
+   1) If local KB matches and intent is repair/how_to -> return local KB expert answer immediately
+   2) Else attempt Gemini for an expert-quality answer
+   3) If Gemini fails or is low-quality, use Google search to gather live info and then:
+        a) Try to synthesize with OpenAI fallback if available
+        b) Else append curated search summary to the (partial) answer
+   4) If all APIs fail -> return helpful local fallback or generic troubleshooting steps
+   This function ensures the user never sees raw error text.
+*/
+async function produceHybridAnswer(userText, chatHistoryForGemini = []) {
+  const intent = detectIntent(userText);
+  log("Detected intent:", intent);
+
+  // 1) Local KB quick match (expert-first)
+  if (intent === "repair" || intent === "how_to" || intent === "general") {
+    const kb = queryLocalKB(userText);
+    if (kb) {
+      log("Matched local KB:", kb.title);
+      const expert = buildExpertAnswerFromKB(kb);
+      // Enhance if user asked "latest" or "wikipedia" - then also call search and append short curated results
+      if (userText.toLowerCase().includes("wikipedia") || userText.toLowerCase().includes("latest") || userText.toLowerCase().includes("update")) {
+        // do a background search to append latest findings (non-blocking attempt but we will await to show complete answer)
+        const search = await callGoogleSearch(userText);
+        if (search.success && search.items.length) {
+          const summaryText = buildSearchSummary(search.items);
+          return `${expert}\n\n--- Live search highlights ---\n${summaryText}`;
+        }
+      }
+      return expert;
+    }
+  }
+
+  // 2) Prepare Gemini attempt - chatHistoryForGemini if provided else build minimal
+  const geminiContents = Array.isArray(chatHistoryForGemini) && chatHistoryForGemini.length
+    ? chatHistoryForGemini
+    : [
+        { role: "system", parts: [{ text: "You are ElectroBot, an expert in electrical and electronic repairs. Provide concise step-by-step repair instructions, safety warnings, and tools. If the question requires current web sources, optionally add a short 'Live sources' section." }] },
+        { role: "user", parts: [{ text: userText }] }
+      ];
+
+  const geminiResp = await callGemini(geminiContents);
+  if (geminiResp.success && geminiResp.text && geminiResp.text.length > 30) {
+    log("Gemini produced an answer; returning it.");
+    return s(geminiResp.text);
+  }
+
+  // 3) Gemini failed or not enough - try Google search for live info & curated summary
+  const search = await callGoogleSearch(userText);
+  if (search.success && search.items.length > 0) {
+    const summary = buildSearchSummary(search.items);
+    // Optionally ask OpenAI to condense into a human-friendly answer (if key present)
+    if (CONFIG.OPENAI_API_KEY) {
+      const prompt = `You are a concise repair assistant. The user asked: "${userText}". Based on these search snippets, produce a clear, step-by-step answer, safety warnings, and tools list. Keep it short (approx 6-12 sentences).\n\nSearch results:\n${search.items.map((it, i) => `${i+1}. ${it.title}\n${it.snippet}\n${it.link}`).join("\n\n")}`;
+      const openResp = await callOpenAIChat("You are a concise assistant.", prompt);
+      if (openResp.success) {
+        return `${s(openResp.text)}\n\n--- Sources ---\n${search.items.map(it => `• ${it.title} — ${it.link}`).slice(0, 4).join("\n")}`;
+      }
+    }
+    // No OpenAI or failed: return curated summary + sources
+    return `${summary}\n\n--- Sources ---\n${search.items.map(it => `• ${it.title} — ${it.link}`).slice(0, 4).join("\n")}`;
+  }
+
+  // 4) Final fallback: canned safe guidance based on intent
+  if (intent === "repair") {
+    // Generic troubleshooting checklist
+    const fallback = [
+      "I couldn't reach live sources right now, but here's a practical troubleshooting checklist:",
+      "1) Safety: Unplug the appliance before inspecting.",
+      "2) Identify the symptom (no power / not cooling / unusual noise / leaks).",
+      "3) Inspect obvious mechanical/electrical issues (wiring, connectors, fuses).",
+      "4) Test relevant components with a multimeter (thermostat continuity, fuses, door switches).",
+      "5) Replace faulty parts with OEM-matching parts and retest.",
+      "If you want, provide the appliance model & a short symptom and I will give a targeted step-by-step guide."
+    ].join("\n\n");
+    return fallback;
+  }
+
+  // Very last resort - generic helpful response
+  return "I couldn't fetch live sources, but I can still help. Please give me the model number and a short description of the problem (e.g., 'fridge not cooling, compressor running, frost on back wall') and I'll provide step-by-step troubleshooting.";
+}
+
+/* Helper: build search summary (cleaned) */
+function buildSearchSummary(items) {
+  if (!items || !items.length) return "No results found.";
+  let out = "";
+  items.slice(0, Math.min(items.length, CONFIG.MAX_GOOGLE_RESULTS)).forEach((it, idx) => {
+    out += `${idx + 1}. ${it.title}\n${it.snippet}\n${it.link}\n\n`;
+  });
+  return out.trim();
+}
+
+/* =================== UI Integration ===================
+   This code expects the following DOM structure:
+   - A button with id="open-electrical-chat" to open the modal
+   - A modal container with id="chat-overlay"
+   - Inside overlay: textarea for input, a .send-message-btn button, a .chatbox-messages container (ul/div)
+   - Optional buttons: .new-chat-btn, .clear-history-btn, #close-chat-x
+   ===================================================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+  /* --- DOM selectors --- */
+  const openChatBtn = document.getElementById("open-electrical-chat");
+  const chatOverlay = document.getElementById("chat-overlay");
+  const closeChatBtn = document.getElementById("close-chat-x");
+  const chatInput = chatOverlay ? chatOverlay.querySelector("textarea") : null;
+  const sendChatBtn = chatOverlay ? chatOverlay.querySelector(".send-message-btn") : null;
+  const chatboxMessages = chatOverlay ? chatOverlay.querySelector(".chatbox-messages") : null;
+  const newChatBtn = chatOverlay ? chatOverlay.querySelector(".new-chat-btn") : null;
+  const clearBtn = chatOverlay ? chatOverlay.querySelector(".clear-history-btn") : null;
+
+  if (!chatOverlay || !chatInput || !sendChatBtn || !chatboxMessages) {
+    console.error("ElectroBot: Required chat DOM elements are missing. Ensure #chat-overlay, textarea, .send-message-btn and .chatbox-messages exist.");
+    return;
+  }
+
+  /* Chat state */
+  let conversationHistoryForDisplay = []; // minimal display log
+  let geminiChatHistory = [
+    { role: "system", parts: [{ text: "You are ElectroBot, an expert in electronics and electrical repairs. Keep answers concise, structured, and include safety warnings when applicable." }] }
+  ];
+
+  /* UI helpers */
+  function createMessageBubble(text, cls = "incoming", metadata = {}) {
+    const wrapper = document.createElement("div");
+    wrapper.className = `eb-chat ${cls}`;
+    const bubble = document.createElement("div");
+    bubble.className = "eb-bubble";
+    const p = document.createElement("p");
+    p.textContent = text;
+    bubble.appendChild(p);
+    // optional metadata area (e.g., spinner)
+    if (metadata.small) {
+      const small = document.createElement("div");
+      small.className = "eb-small";
+      small.textContent = metadata.small;
+      bubble.appendChild(small);
+    }
+    wrapper.appendChild(bubble);
+    return wrapper;
+  }
+
+  function addUserMessage(text) {
+    const el = createMessageBubble(text, "outgoing");
+    chatboxMessages.appendChild(el);
+    chatboxMessages.scrollTop = chatboxMessages.scrollHeight;
+    conversationHistoryForDisplay.push({ role: "user", text });
+  }
+
+  function addBotPlaceholder(text = "Thinking...") {
+    const el = createMessageBubble(text, "incoming", { small: "..." });
+    chatboxMessages.appendChild(el);
+    chatboxMessages.scrollTop = chatboxMessages.scrollHeight;
+    return el;
+  }
+
+  function clearChat() {
+    chatboxMessages.innerHTML = "";
+    conversationHistoryForDisplay = [];
+    geminiChatHistory = [
+      { role: "system", parts: [{ text: "You are ElectroBot, an expert in electronics and electrical repairs. Keep answers concise, structured, and include safety warnings when applicable." }] }
+    ];
+    // add initial greeting
+    const greet = createMessageBubble("ElectroBot ready — ask me about electronics, wiring, and repairs.", "incoming");
+    chatboxMessages.appendChild(greet);
+    chatboxMessages.scrollTop = chatboxMessages.scrollHeight;
+  }
+
+  if (newChatBtn) newChatBtn.addEventListener("click", () => clearChat());
+  if (clearBtn) clearBtn.addEventListener("click", () => clearChat());
+  if (openChatBtn) openChatBtn.addEventListener("click", () => chatOverlay.classList.add("is-open"));
+  if (closeChatBtn) closeChatBtn.addEventListener("click", () => chatOverlay.classList.remove("is-open"));
+
+  /* Initialize */
+  clearChat();
+
+  /* Core send handler */
+  async function handleSend() {
+    const text = s(chatInput.value);
+    if (!text) return;
+    chatInput.value = "";
+
+    // Add to UI & history
+    addUserMessage(text);
+    geminiChatHistory.push({ role: "user", parts: [{ text }] });
+
+    // Add placeholder and keep reference to its paragraph element for typing animation
+    const incomingEl = addBotPlaceholder("ElectroBot is working on it...");
+    const paragraph = incomingEl.querySelector("p");
+
+    try {
+      // Expert-first path: check local KB quickly
+      const kb = queryLocalKB(text);
+      if (kb) {
+        const expert = buildExpertAnswerFromKB(kb);
+        // Render with typing animation
+        await typeText(paragraph, expert, CONFIG.TYPING_DELAY_MS);
+        // Append canonical links as small lines
+        if (kb.canonicalLinks && kb.canonicalLinks.length) {
+          const linksHtml = kb.canonicalLinks.slice(0, 3).map(l => `• ${l}`).join("\n");
+          const small = document.createElement("div");
+          small.className = "eb-small";
+          small.textContent = `References:\n${linksHtml}`;
+          incomingEl.querySelector(".eb-bubble").appendChild(small);
+        }
+        geminiChatHistory.push({ role: "model", parts: [{ text: expert }] });
+        return;
+      }
+
+      // No local KB match: run hybrid orchestrator
+      const finalAnswer = await produceHybridAnswer(text, geminiChatHistory);
+
+      // Display final answer with typing
+      await typeText(paragraph, finalAnswer, CONFIG.TYPING_DELAY_MS);
+      geminiChatHistory.push({ role: "model", parts: [{ text: finalAnswer }] });
+    } catch (err) {
+      log("Unexpected error in handleSend:", err);
+      // Always present a helpful fallback, never raw error
+      const fallback = "I'm having trouble fetching live info this moment. Meanwhile, here's a practical checklist:\n\n1) Unplug the device.\n2) Identify symptom and test obvious parts (thermal fuses, thermostats) with a multimeter.\n3) If unsure, provide model number & symptom and I'll give targeted steps.";
+      await typeText(paragraph, fallback, CONFIG.TYPING_DELAY_MS);
+      geminiChatHistory.push({ role: "model", parts: [{ text: fallback }] });
+    } finally {
+      chatboxMessages.scrollTop = chatboxMessages.scrollHeight;
+    }
+  }
+
+  /* Keybindings & click handlers */
+  chatInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      handleSend();
+    }
+  });
+  sendChatBtn.addEventListener("click", handleSend);
+
+  /* Optional: expose a quick test function to console for developers */
+  window.__ElectroBot = {
+    produceHybridAnswer,
+    callGoogleSearch,
+    callGemini,
+    queryLocalKB,
+    config: CONFIG,
+    debug: (on) => CONFIG.DEBUG = !!on
+  };
+});
+
+
+
+
+
+/* =================== Improvements for greetings & precise repair answers =================== */
+
+/* --- Extend intent detection for greetings --- */
+ function detectIntent(text) {
+  const t = text.toLowerCase();
+
+  const repairKeywords = ["fix", "repair", "replace", "how to fix", "not working", "broken", "won't", "doesn't work", "stopped"];
+  const repairHindiKeywords = ["kaam nahi kar rha", "kharab", "thik kaise kare", "kaise theek kare", "nahi chal raha", "nahi kaam kar raha"];
+
+  const greetingKeywords = ["hi", "hello", "hey", "good morning", "good evening", "greetings"];
+  const purchaseKeywords = ["buy", "purchase", "price", "cost", "cheap"];
+  const searchKeywords = ["wikipedia", "wiki", "define", "what is", "latest", "news", "article"];
+
+  if (greetingKeywords.some(k => t.includes(k))) return "greeting";
+  if (repairKeywords.some(k => t.includes(k)) || repairHindiKeywords.some(k => t.includes(k))) return "repair";
+  if (purchaseKeywords.some(k => t.includes(k))) return "purchase";
+  if (searchKeywords.some(k => t.includes(k))) return "search";
+
+  return "general";
+}
+
+
+/* --- Add greeting handler --- */
+function handleGreeting() {
+  const responses = [
+    "Hi there! 👋 How can I help you with electronics or repairs today?",
+    "Hello! I'm ElectroBot, ready to assist with your repair questions.",
+    "Hey! Ask me about fixing appliances or electronics."
+  ];
+  return responses[Math.floor(Math.random() * responses.length)];
+}
+
+/* --- Modify produceHybridAnswer to handle greetings & avoid auto YouTube links --- */
+async function produceHybridAnswer(userText, chatHistoryForGemini = []) {
+  const intent = detectIntent(userText);
+  log("Detected intent:", intent);
+
+  if (intent === "greeting") {
+    return handleGreeting();
+  }
+
+  // 1) Local KB quick match (expert-first)
+  if (intent === "repair" || intent === "how_to" || intent === "general") {
+    const kb = queryLocalKB(userText);
+    if (kb) {
+      log("Matched local KB:", kb.title);
+      return buildExpertAnswerFromKB(kb); // Only local knowledge; no auto YouTube/video links
+    }
+  }
+
+  // 2) Prepare Gemini attempt
+  const geminiContents = Array.isArray(chatHistoryForGemini) && chatHistoryForGemini.length
+    ? chatHistoryForGemini
+    : [
+        { role: "system", parts: [{ text: "You are ElectroBot, an expert in electronics and electrical repairs. Provide concise step-by-step repair instructions, safety warnings, and tools. Avoid unnecessary video links. Greet users when they say hi or hello." }] },
+        { role: "user", parts: [{ text: userText }] }
+      ];
+
+  const geminiResp = await callGemini(geminiContents);
+  if (geminiResp.success && geminiResp.text && geminiResp.text.length > 30) {
+    log("Gemini produced an answer; returning it.");
+    return s(geminiResp.text);
+  }
+
+  // 3) Google search fallback
+  const search = await callGoogleSearch(userText);
+  if (search.success && search.items.length > 0) {
+    const filteredItems = search.items.filter(i => !/youtube\.com|facebook\.com/.test(i.link)); // exclude videos
+    const summary = buildSearchSummary(filteredItems);
+    return summary || "I couldn't find step-by-step instructions online. Can you provide your appliance model and issue for targeted guidance?";
+  }
+
+  // 4) Final fallback
+  return "I couldn't fetch live sources, but here's a practical troubleshooting checklist:\n\n1) Unplug the device.\n2) Identify symptom and test obvious parts (thermal fuses, thermostats) with a multimeter.\n3) If unsure, provide model number & symptom and I will give step-by-step instructions.";
+}
+
+ 
+
+
+
+// --- Lock Scroll Function ---
+function lockBodyScroll() {
+    const scrollY = window.scrollY || document.documentElement.scrollTop;
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.overflow = 'hidden';
+    document.body.dataset.scrollY = scrollY; // store scroll position
+}
+
+// --- Unlock Scroll Function ---
+function unlockBodyScroll() {
+    const scrollY = document.body.dataset.scrollY || 0;
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.overflow = '';
+    window.scrollTo(0, parseInt(scrollY)); // restore scroll position
+    delete document.body.dataset.scrollY;
+}
+
+// --- Example: Apply When Modal Opens/Closes ---
+const chatModal = document.querySelector('.ai-chat-modal-overlay');
+const openChatBtn = document.querySelector('.open-chat-button');
+const closeChatBtn = document.querySelector('.close-window-btn');
+
+openChatBtn.addEventListener('click', () => {
+    chatModal.classList.add('is-open');
+    lockBodyScroll();
+});
+
+closeChatBtn.addEventListener('click', () => {
+    chatModal.classList.remove('is-open');
+    unlockBodyScroll();
+});
+
+// Optional: Close modal if clicked outside
+chatModal.addEventListener('click', e => {
+    if(e.target === chatModal){
+        chatModal.classList.remove('is-open');
+        unlockBodyScroll();
+    }
+});
+
+
+
+
+/* =================== Minimal Styles (Optional) ===================
+   You can add these CSS rules to your page to improve appearance.
+   Included here as comments so you can copy/paste into your stylesheet.
+*/
+
+/*
+#chat-overlay { position: fixed; inset:0; display:none; align-items:center; justify-content:center; }
+#chat-overlay.is-open { display:flex; }
+.eb-chat { margin: 8px; display:flex; }
+.eb-chat.outgoing { justify-content:flex-end; }
+.eb-bubble { max-width:580px; background:#fff; padding:12px 14px; border-radius:10px; box-shadow:0 4px 14px rgba(0,0,0,0.08); }
+.eb-chat.incoming .eb-bubble { background:#f3f6ff; }
+.eb-bubble p { margin:0; white-space:pre-wrap; }
+.eb-small { margin-top:8px; color:#555; font-size:12px; white-space:pre-wrap; }
+*/
+
+/* =================== End of File =================== */
+
+
+
+    </script>
+
+ 
+
+</body>
+</html>
